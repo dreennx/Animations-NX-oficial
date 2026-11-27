@@ -179,6 +179,7 @@ if type(rawConfig.favorites) == "table" then
     for bid, meta in pairs(rawConfig.favorites) do
         if type(meta) == "table" and type(meta.addedAt) == "number" then
             favorites[bid] = { addedAt = meta.addedAt }
+            if meta.name and meta.name ~= "" and not NAMES[bid] then NAMES[bid] = meta.name end
         else
             legacy[#legacy + 1] = bid
         end
@@ -199,6 +200,15 @@ activeFull = rawConfig.full and tostring(rawConfig.full) or nil
 activeMode = rawConfig.lastMode
 if activeMode ~= "full" and activeMode ~= "mix" then activeMode = nil end
 autoLoad = (rawConfig.autoLoad ~= false)
+-- seed nombres importados (packs bajados por URL que no están en el CATALOG embebido)
+if type(rawConfig.importedNames) == "table" then
+    for bid, nm in pairs(rawConfig.importedNames) do
+        if not NAMES[tostring(bid)] then
+            NAMES[tostring(bid)] = nm
+            CATALOG[#CATALOG + 1] = { tostring(bid), nm }
+        end
+    end
+end
 
 -- ========================== ★ PACKS QUE NECESITAN RESOLVER ==========================
 -- Solo los 39 packs que se trajeron de `bundles/details` guardan el "catalog wrapper ID"
@@ -276,6 +286,12 @@ local function saveConfig()
         cfg.lastMode = activeMode
         cfg.autoLoad = autoLoad
         cfg.resolveCache = resolveCache   -- persistir mapa wrapper→real (no clobber)
+        -- nombres de packs importados (no embebidos en el CATALOG original)
+        local impNames = type(cfg.importedNames) == "table" and cfg.importedNames or {}
+        for bid, nm in pairs(NAMES) do
+            if nm ~= ("Bundle " .. bid) then impNames[bid] = nm end
+        end
+        cfg.importedNames = impNames
         writefile(CONFIG_PATH, HttpService:JSONEncode(cfg))
     end)
 end
@@ -291,7 +307,13 @@ local FOLDERS_FOR = {
 local function getAnimateScript()
     local char = LP.Character
     if not char then return nil end
-    return char:FindFirstChild("Animate")
+    local anim = char:FindFirstChild("Animate")
+    if anim then return anim end
+    -- fallback: algunos juegos usan "animate" (minúscula) o lo crean tarde
+    for _, c in ipairs(char:GetChildren()) do
+        if c:IsA("LocalScript") and c.Name:lower() == "animate" then return c end
+    end
+    return nil
 end
 
 local function folderForTrack(animType, trackName)
@@ -495,7 +517,7 @@ local function resolveAnimId(url)
     -- alguien más ya lo está bajando → esperar su resultado en vez de duplicar la descarga
     if resolveInflight[id] then
         local t0 = os.clock()
-        while resolveInflight[id] and os.clock() - t0 < 10 do task.wait() end
+        while resolveInflight[id] and os.clock() - t0 < 10 do task.wait(0.05) end
         if resolveCache[id] then return "rbxassetid://" .. resolveCache[id] end
         return url
     end
@@ -532,7 +554,7 @@ local function resolveParallel(urls)
     end
     if pending > 0 then
         local t0 = os.clock()
-        while pending > 0 and os.clock() - t0 < 10 do task.wait() end
+        while pending > 0 and os.clock() - t0 < 10 do task.wait(0.05) end
     end
     for i, u in ipairs(urls) do out[i] = out[i] or u end
     return out
@@ -664,7 +686,7 @@ local function fetchBundleLive(bundleId)
             end
             if pending > 0 then
                 local t0 = os.clock()
-                while pending > 0 and os.clock() - t0 < 15 do task.wait() end
+                while pending > 0 and os.clock() - t0 < 15 do task.wait(0.05) end
             end
             -- collect EN ORDEN (evita choques al numerar IdleAnimation1/2/3)
             for i = 1, #items do
@@ -698,7 +720,7 @@ local function fetchBundleLive(bundleId)
                     end
                     if pending > 0 then
                         local t0 = os.clock()
-                        while pending > 0 and os.clock() - t0 < 15 do task.wait() end
+                        while pending > 0 and os.clock() - t0 < 15 do task.wait(0.05) end
                     end
                     for i = 1, #bi do
                         local r = results[i]
@@ -755,15 +777,17 @@ local function commitPrepared(byFolder)
     local created = {}
     for fname, list in pairs(byFolder) do
         local folder = animate:FindFirstChild(fname)
-        if folder then
-            for _, child in ipairs(folder:GetChildren()) do
-                if child:IsA("Animation") then child:Destroy() end
-            end
-            for _, t in ipairs(list) do
-                local a = Instance.new("Animation")
-                a.Name = t.name; a.AnimationId = t.id; a.Parent = folder
-                created[#created + 1] = a
-            end
+        if not folder then
+            folder = Instance.new("StringValue")
+            folder.Name = fname; folder.Parent = animate
+        end
+        for _, child in ipairs(folder:GetChildren()) do
+            if child:IsA("Animation") then child:Destroy() end
+        end
+        for _, t in ipairs(list) do
+            local a = Instance.new("Animation")
+            a.Name = t.name; a.AnimationId = t.id; a.Parent = folder
+            created[#created + 1] = a
         end
     end
     preloadBg(created)   -- precarga en 2do plano → no tironea al primer paso/salto
@@ -794,7 +818,10 @@ end
 local function applyFullMix()  -- aplica lo que haya en currentMix (proyección)
     backupOriginals()
     local animate = getAnimateScript()
-    if not animate then return end
+    if not animate then
+        warn("[NX Anims] No se encontro script Animate en el personaje")
+        return
+    end
     -- FASE 1: resolver TODOS los tipos en una sola tanda paralela
     local preps, pending = {}, 0
     for _, atype in ipairs(ANIM_TYPES) do
@@ -810,7 +837,7 @@ local function applyFullMix()  -- aplica lo que haya en currentMix (proyección)
     end
     if pending > 0 then
         local t0 = os.clock()
-        while pending > 0 and os.clock() - t0 < 12 do task.wait() end
+        while pending > 0 and os.clock() - t0 < 12 do task.wait(0.05) end
     end
     -- FASE 2: commit de golpe + un solo reload
     for _, atype in ipairs(ANIM_TYPES) do
