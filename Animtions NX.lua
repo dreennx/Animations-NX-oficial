@@ -40,47 +40,22 @@ do
     end
 end
 
-local CATALOG={
-{"188293896232406","64 Dude Pack"},{"260570273299451","67 Animation Pack"},{"153106903554497","[BROKEN]"},{"57870280247776","Angel Animation Pack"},{"148589613222341","Animal Animation Pack"},{"121108963856346","Animal Wii Mii Crossing Chibi Animation Pack"},{"139058715317888","Animatronic Animations"},{"41013151842687","Anime Haunted Swordsman"},
-{"233747007392244","Anime Horsegirl"},{"144512289927879","Anime Ninja Animation Pack"},{"261743230682022","Attitude Model Walk"},{"188140183923136","Aura"},{"9191060910150","Aura Animation Pack"},{"233630802067226","Aura Animation Pack"},{"156914946307717","Aura Float"},{"130256743410606","Aura Float Animation Pack"},
-{"244086196867041","Aura Floating Animation Pack"},{"156988161994667","Aura Monster Animation Pack"},{"264805552257026","Backwards Animation Pack"},{"224780826672428","Baddie Animation Pack"},{"133501225886675","Ballet Animation Pack"},{"50632524785941","Biker Animation Pack"},{"264006821677246","Bird Animation Pack"},{"192307753454832","Bold Catwalk Animation"},
-{"268722004996880","Bold Model Animation Pack"},{"79431454004759","Bossy Confidence"},{"48440106376216","boxing fighter animation pack"},{"234738059197529","Brazilian Bundle"},{"243013783929264","Brazilian Groove"},{"31059343694182","Brick Guy Bundle"},{"138816880562178","Bruiser Animation Pack"},{"192224834633228","Cartoon Motion Animation Pack"},
-{"132761028326938","Casual Animation Pack"},{"98221142660592","Cat Animation Pack"},{"199192137369281","Catwalk Model Pack"},{"102741809951782","Catwalk Model Pack (Right)"},{"28695529756929","Chic Model Catwalk"},{"269044304177588","Chico relajado"},{"226897222628299","Chico relajado"},{"44134738352110","Ciclista / Bicicleta"},
-{"190715880473016","CJ MEME BUNDLE"},{"171915790716771","Classic Speedrunner Animation Pack"},{"50220850245552","Conductor"},{"122083128184296","Confident Animation Pack"},{"222955463737581","Corredor de Toon"},{"31277199996843","Cosmonaut Animation Pack"},{"61829157820031","Cowboy Animation Pack"},{"94149726350879","Cowboy Animation Pack"},
-{"221191642995180","Crawl Animation Pack"},{"191357251836448","Crazypack"},{"238569855122984","Creepy Animation Pack"},{"87506484621813","Crying Animation Pack"},{"25516128135961","CUTE FASHION BUNDLE"},{"274450388763085","Cute Girl Animation Pack"},{"202937663223114","Cute Joy"},{"83150063434113","Cute Sit Pack"},
-{"173443966170702","Cutest Animation Pack"},{"165127141291580","Cutesy Animation Pack"},{"4661643534580","cutesy ballerina dance animation pack"},{"82146523299959","cutesy kawaii heart idle animation pack"},{"79546073468211","Cyborg Animation Pack"},{"203591522338628","Dancer Animation Pack"},{"190716889716109","Dead Animation"},{"265155318432951","Deathspeaker Korblox Pack"},
-{"43","Default R15"},{"216719039897901","Deltarune Flowery"},{"72838953371071","Deltarune Lightner"},{"90134100703995","Deltarune Ralsei"},{"196777666057330","Deltarune Roaring Knight"},{"70474295962322","Deltarune Tenna TV Time"},{"192403959242635","DJ Animation Pack"},{"4899847411546","Endless Aura Floating Pack"},
-{"108964676383288","Epic Hedge Hog Roll Animation Pack"},{"39818182375305","Extraterrestrial Racing Pilot Animation Pack"},{"186193063518423","Fashionable Animation Pack"},{"290159417750","Fashionista SuperModel"},{"230395299245139","Fast and Small Stepps"},{"5626295","FIFA Football Animation Pack"},{"247646840911576","Fighter Animation Pack"},{"247470073421079","Flipped Animation Pack"},
-{"114294595090283","floating & hovering in the air animation pack"},{"55316804937044","Floating Animation Pack"},{"244061370339893","Floating Aura Animation Pack"},{"4740841749225","Floating Hero Aura V2"},{"121042138447496","Floating Monk Animation Pack"},{"18573144866237","Floating Whimsy Aura"},{"238842936808418","Flying Animation Pack"},{"220854312112331","Flying Frog Animation Pack"},
-{"209987712479543","FPS animation pack"},{"172032654037767","Fragile Scared Animation Pack"},{"48719875775121","Frog"},{"197620861889398","Frontier Runner"},{"145077181619782","Furry Animation Pack"},{"108534249928652","Gangster Animation Pack"},{"19845821791398","Ghost Spirit"},{"238848825749740","Ghoul Animation Pack"},
-{"125249187233927","Godly Aura Float"},{"226707026792397","Goofy Animation Pack"},{"120837912918799","Groove Dance Animation Pack"},{"171844034856620","Half Life"},{"126259812958874","Handcuff Animation Pack"},{"62521178171285","handcuffed"},{"142368140565439","Hatsune Miku VOCALOID"},{"94426143364477","Haunted Ghost Soul"},
-{"125727153346996","Helicopter Animation Pack"},{"187135914965693","Helper Bot R6 Animation Pack"},{"10695831119433","Hero Animation Pack"},{"62748447016553","Hoverboard Animation Pack"},{"150278978488072","Hurt Animation Pack"},{"119560268363319","I survived a car accident"},{"43764993105119","Ice Skating Pack"},{"119034080291938","Idle Marching Military Army Soldier"},
-{"32165217938781","Infected Animation Pack"},{"254542885268854","Infinite Dab Animation"},{"15228979323164","Injured Animations"},{"41715019623786","Invincible Man Animation Pack"},{"172731503165759","Jamal Walk Animation"},{"44491585148777","Joy Animation Pack"},{"242153848194748","Joyful Skipping Animation Pack"},{"211089982677890","Jump Man Animation Pack"},
-{"62553087661821","Kawaii Animations"},{"142337617885052","Kawaii BabyDoll Cute Pack"},{"271588303941792","Kawaii Plead Animation"},{"103600337266099","Killua"},{"127405998574601","L Dance Animation Pack"},{"79","Levitation Animation Pack"},{"149077546745711","low gravity floating animations"},{"253997251364766","Marching Military Army Soldier"},
-{"25376256738340","Masked Slasher Animation Pack"},{"207344874169217","Mini Animation Pack"},{"90603074557469","Mochila"},{"54847194840960","Modern Hedgehog Pack"},{"79393092717750","Monk Animations"},{"18116467583980","monkey gorilla animation pack"},{"197341764797428","Monster Bundle"},{"63586327086311","Moonwalk Animation Pack"},
-{"67633050632417","Moonwalker Animation pack"},{"180316816985318","Muscle Man"},{"184017022020877","Neighbour Animation Pack"},{"102315530372013","Old Timey Fighter Bundle"},{"667","Oldschool Animation Pack"},{"199732221406797","Paquete de animaciones de Chill Sans"},{"185872283496350","Paquete de animación asustado"},{"25615747990214","Paquete de animación de aura sin fin"},
-{"185265035545779","paquete de animación de brazos de avión"},{"39585994848207","Paquete de animación de conejo perro"},{"111318635278464","Paquete de animación de héroe araña"},{"43858939345402","Paquete de animación de mono"},{"181404455030157","Paquete de animación de patrulla"},{"264191722113164","Paquete de animación de postura invertida"},{"240997029447333","Paquete de animación de privación de sueño"},{"228344468957323","Paquete de animación de zombies realista."},
-{"209669789308505","Paquete de animación Gojo"},{"244246106823662","Paquete de animación Moonwalker"},{"130315691170614","Paquete de animación zombie"},{"21859337507116","Paquete de aura astro"},{"106792321838088","PAQUETE SUPER PEREZOSO"},{"141416744369357","Penguin Animation Pack"},{"63383364374504","Phone Texting Animation Pack"},{"266883442153448","Pixel Animation Pack"},
-{"206392814120155","Plane"},{"64198873985624","Platform Guy Bundle"},{"192048163544344","Popstar Animation Pack"},{"235497671506644","Popstar Groove"},{"79327481780738","Prank Animation Pack"},{"160868178285536","Princess Animation Pack"},{"103419279227461","Princess Animation Pack"},{"76117951001923","Prisoner Animation Pack"},
-{"113588637275236","Psychiatric Experiment Animation Pack"},{"49806317505199","Puppet Animation Pack"},{"63244228017921","R6"},{"169918258811726","R6 2010 Area 51 Killer Animation Pack"},{"56030467681388","R6 Animaciones Avanzadas"},{"77437443726256","R6 Animation Pack"},{"149344844441554","R6 Animation Pack"},{"183737877253577","R6 Classic Animation Pack"},
-{"33284349905575","R6 Dog Animation"},{"258438844789813","R6 Energy"},{"184033541307579","R6 Girl"},{"42247150176607","R6 Reimagined Animation Pack"},{"199944674046864","R6 T-Pose"},{"244277271142270","R6 Tail Wag"},{"12084537690467","Ralsei Animation Pack"},{"79526354649075","Retro Animation Pack (Lively)"},
-{"44542025358004","Retro Classic Skateboard Animation"},{"195669394747096","Retro Videogame Animation"},{"281286184545222","Riding On My Bike 1"},{"158361551357659","Ring Runner"},{"163164152611152","Royal Advisor"},{"60164092740429","Sad Emo Sitting Pack"},{"277098216391743","Sassy Model Aura"},{"110103817064087","Satoru Gojo Jujutsu Kaisen"},
-{"243859020763887","Scared Animation"},{"130728908624740","Scary Monster Animation"},{"275091362006221","scary zombie animation pack"},{"261995594690447","Shadow Boxing Fighter"},{"169806000893599","Shy Animation Pack"},{"141664514953254","Silent Nurse"},{"28184477759212","Silly Animation Pack"},{"154816754181611","Sin paquete de animaciones."},
-{"116856784638018","Sk8r Animation Pack"},{"110003805263152","slow motion animation pack"},{"18028500709412","Snake"},{"184361432661730","Sneaky Crouch"},{"13278499017655","Son Goku DBZ Saiyan"},{"91025104704229","Source Animation Pack"},{"5318732510482","Spamton NEO / Poseído"},{"262150541110097","Speedster Animation Pack"},
-{"67246619830311","Spider Animation Pack"},{"265683791521708","SpiderMan"},{"47261819109656","Spiders Animation Pack"},{"106518788835888","Spinning Animation Pack"},{"120127226701191","Springtrap Animation Pack"},{"51189308475249","Steven Animation Pack"},{"132588988635961","Submarine Animation Pack"},{"112134426491713","Sukuna Animation Pack"},
-{"36805423890189","Sukuna King of Curses Jujutsu Kaisen"},{"617031063760","Super Heroic"},{"2544001591229","Super Saiyan Goku DBZ"},{"234895062219685","Survivor Animation Pack"},{"15941440575018","Swim Everywhere Animation Pack"},{"248196499603238","T-Pose Animation Pack"},{"179946345220926","Tall Animation Pack"},{"180700151193057","Toon Runner v2"},
-{"73155545403607","Tornado Animation Pack"},{"137149316300191","Ultimate Skater"},{"61270757228768","Ultimate Skater v2"},{"102162207965795","Ultra Instinct Goku DBZ"},{"51400657338481","Underwater Siren Mermaid"},{"64081040587077","Viltrumite - Conquista"},{"241699180390139","Visitor Animation Pack"},{"76324751983933","Vlada Model Walk Animation"},
-{"97691675876651","Voguing Animation"},{"258305718699869","Weeping Angel Animation Pack"},{"271496464970728","Wheelchair Animations"},{"2995241729317","Whimsical Evie Pack"},{"244134049901439","Worm Animation Pack"},{"244494139585620","Xannedo's Fearful Animation Pack"},{"149117784411366","Xannedo's Flying Animation Pack"},{"230910224826976","Xannedo's Generic Animation Pack"},
-{"34967750789112","Xannedo's Villain Animation Pack"},{"15331418048954","Xannedo's Zombie Animation Pack"},{"231617090910289","Zombie Animation Pack"},{"123745445581776","♡ cutesy shy girl animation"},{"101389989462545","⚡ Aura Monster Animation Pack"},{"149732149095418","⚽ Paquete de animación de fútbol"},{"100909867522086","✨ Daydreaming Aura Animation Pack"},{"91693764697500","🌀 Rolling Animation Pack"},
-{"158406246802333","🌌 Paquete de animación de aura eterna"},{"73967670574306","🎖️ Paquete de animación militar"},{"235103201221362","🎭 Mimic Animation Pack"},{"63592305962355","🐒🦍 Paquete de animación de mono"},{"222352108593375","🐛 Worm Animation Pack"},{"270609388438955","🐾 Cute Therian Dog Walk"},{"187220161497039","🐾 Furry Animal Frolic (Tail Wag)"},{"263522957473887","🐾 Whimsy Animation Pack"},
-{"234309637683105","👮 Police Animation Pack"},{"222612832235477","💅 Baddie Animation Pack"},{"164355299748180","💅 Diva Animation Pack"},{"65271991136454","💎 Thief Animation Pack"},{"144252374497125","💪 Macho Man Animation Pack"},{"63708902433398","📀 Source Animation Pack"},{"68892565846219","🔵 Paquete de animaciones bloqueado"},{"99514018838446","🕷️ Spider Animation Pack"},
-{"86270790880748","🖥️ Paquete de animaciones de fallos"},{"211603209255940","😌 Nonchalant Animation Pack"},{"167394429797837","😨 Scared Animation Pack"},{"132004524113589","🛹Paquete de animación de skater"},{"56527723200542","🤪 Goofball Animation Pack"},{"243730001890323","🥊 Boxer Animation Pack"},{"95475992063513","🩺 Crutches Animation Pack"},{"20264088822484","Advanced R6 Animation Pack"},
-{"34","Astronaut Animation Pack"},{"202025552707356","Catwalk Animation Pack"},{"261651564333076","Cute Aesthetic Animation Pack"},{"74685437709185","Dark Souls Animation Pack"},{"66721104513063","Fashion Queen Animation Pack"},{"231991030673834","Floating Aura Animation Pack"},{"68390064333603","Go-Kart Animation pack"},{"19985124067126","Goth Animation Pack"},
-{"141645144245825","Gyaru Animation Pack"},{"51687246132983","Gym Animation Pack"},{"132376553863113","Gymnast Animation Pack"},{"16637895273591","Heartfelt Animation Pack"},{"236513903259079","Hoverboard Animation Pack"},{"272251534780546","Hugging Handheld Animations"},{"89268249574847","Jogging Animation Pack"},{"170370123455555","kitten kawaii animation pack"},
-{"68","Knight Animation Package"},{"228699628248748","Lively Animation Pack"},{"116685947912833","Mickey Mouse Animation Pack"},{"258760135449626","Moonwalk Animation Pack"},{"6739607462255","Naruto Animation Pack"},{"75","Ninja Animation Package"},{"87783133372967","Noodle Arms Animation Pack"},{"55","Pirate Animation Package"},
-{"263355057215884","Possessed Animation Pack"},{"170286008234234","R6 Girl Animation Pack"},{"280512673311723","R6 Glitch Animation Pack"},{"260737358493697","Rockstar Animation Pack"},{"356","Rthro Animation Package"},{"205932894540589","Spiderman Superhero Animation Pack"},{"172329996163973","Sweet Animation Pack"},{"102966141178014","Unknown Animation Pack"},
-{"33","Vampire Animation Pack"},{"32","Werewolf Animation Pack"},{"80","Zombie Animation Pack"},{"258180566896185","🏴‍☠️ Pirate Captain Animation Pack"},{"245520183556751","🐰 Kawaii Cute Bunny Animation Pack"},{"10280853028517","🤸 Gymnast Animation Pack"}
-}
+local _NX_WORKSPACE = "BundleAnimations"
+local CATALOG_PATH = _NX_WORKSPACE .. "/nx_anims_catalog.json"
+local CATALOG = {}
+do
+    local ok, raw = pcall(function() return readfile(CATALOG_PATH) end)
+    if ok and raw then
+        local ok2, parsed = pcall(function() return game:GetService("HttpService"):JSONDecode(raw) end)
+        if ok2 and type(parsed) == "table" then
+            CATALOG = parsed
+        else
+            warn("[NX Anims] CATALOG JSON parse falló · usando embebido vacío")
+        end
+    else
+        warn("[NX Anims] No se encontró " .. CATALOG_PATH .. " · CATALOG vacío (coloca el archivo JSON)")
+    end
+end
 
 --[[
     NX Bundle Animations v2.0  ·  Rediseño UI/UX (paleta Keep Distance)
@@ -148,7 +123,7 @@ do
 end
 
 -- ========================== DATA LOADING ==========================
-local WORKSPACE_DIR = "BundleAnimations"
+local WORKSPACE_DIR = _NX_WORKSPACE
 local CACHE_PATH    = WORKSPACE_DIR .. "/anims_cache.json"
 local CONFIG_PATH   = WORKSPACE_DIR .. "/config.json"
 
@@ -173,7 +148,7 @@ local rawConfig = safeDecode(safeRead(CONFIG_PATH)) or {}
 
 local ANIM_TYPES = {"IdleAnimation","WalkAnimation","RunAnimation","JumpAnimation","FallAnimation","ClimbAnimation","SwimAnimation"}
 local ANIM_SHORT = {IdleAnimation="Idle",WalkAnimation="Walk",RunAnimation="Run",JumpAnimation="Jump",FallAnimation="Fall",ClimbAnimation="Climb",SwimAnimation="Swim"}
-local ANIM_ICON  = {IdleAnimation="🧍",WalkAnimation="🚶",RunAnimation="🏃",JumpAnimation="⬆️",FallAnimation="🪂",ClimbAnimation="🧗",SwimAnimation="🏊"}
+local ANIM_ICON  = {IdleAnimation="",WalkAnimation="",RunAnimation="",JumpAnimation="",FallAnimation="",ClimbAnimation="",SwimAnimation=""}
 
 -- "COMUNES": packs que aparecen arriba en la sección Animaciones (semilla = destacados)
 local COMUNES = {
@@ -362,6 +337,99 @@ local function reloadAnimate()
     end)
 end
 
+-- ================= FE BYPASS: Animator-level animation override =================
+local _feHooks = {}
+local _feTracksActive = {}
+
+local function feCleanup()
+    for _, conn in ipairs(_feHooks) do pcall(function() conn:Disconnect() end) end
+    table.clear(_feHooks)
+    for _, track in pairs(_feTracksActive) do pcall(function() track:Stop(0); track:Destroy() end) end
+    table.clear(_feTracksActive)
+end
+
+local function feGetAnimator()
+    local char = LP.Character
+    if not char then return nil end
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if not hum then return nil end
+    return hum:FindFirstChildOfClass("Animator")
+end
+
+local function feApplyTrack(animator, animId, priority, looped)
+    local anim = Instance.new("Animation")
+    anim.AnimationId = animId
+    local ok, track = pcall(function() return animator:LoadAnimation(anim) end)
+    if not ok or not track then
+        warn("[NX Anims FE] No se pudo cargar track: " .. tostring(animId))
+        return nil
+    end
+    track.Priority = priority or Enum.AnimationPriority.Core
+    track.Looped = (looped ~= false)
+    return track
+end
+
+local function feProtectAnimate()
+    local animate = getAnimateScript()
+    if not animate then return end
+    for _, conn in ipairs(_feHooks) do pcall(function() conn:Disconnect() end) end
+    table.clear(_feHooks)
+    _feHooks[#_feHooks + 1] = animate.DescendantAdded:Connect(function(desc)
+        if not alive() then return end
+        if not isApplied then return end
+        if desc:IsA("Animation") then
+            task.defer(function()
+                if not (alive() and isApplied) then return end
+                local parent = desc.Parent
+                if not parent then return end
+                local fname = parent.Name
+                local atype
+                for at, folders in pairs(FOLDERS_FOR) do
+                    for _, f in ipairs(folders) do
+                        if f == fname then atype = at; break end
+                    end
+                    if atype then break end
+                end
+                if atype and currentMix[atype] then
+                    local bid = currentMix[atype]
+                    local bundleData = DB[bid]
+                    if bundleData and bundleData[atype] then
+                        for _, child in ipairs(parent:GetChildren()) do
+                            if child:IsA("Animation") then child:Destroy() end
+                        end
+                        for trackName, url in pairs(bundleData[atype]) do
+                            local resolvedUrl = url
+                            local rawId = tostring(url):match("(%d+)")
+                            if rawId and resolveCache[rawId] then
+                                resolvedUrl = "rbxassetid://" .. resolveCache[rawId]
+                            end
+                            local a = Instance.new("Animation")
+                            a.Name = trackName; a.AnimationId = resolvedUrl; a.Parent = parent
+                        end
+                    end
+                end
+            end)
+        end
+    end)
+end
+
+local function feForceReload()
+    local animator = feGetAnimator()
+    if not animator then return end
+    pcall(function()
+        for _, t in ipairs(animator:GetPlayingAnimationTracks()) do t:Stop(0) end
+    end)
+    local animate = getAnimateScript()
+    if animate then
+        pcall(function()
+            animate.Disabled = true
+            task.wait(0.08)
+            animate.Disabled = false
+        end)
+    end
+    feProtectAnimate()
+end
+
 -- ================= RESOLVER: catalog wrapper → AnimationId REAL =================
 -- Los bundles UGC nuevos guardan el "catalog item ID" (envoltorio) en items[].id.
 -- Ese ID NO reproduce en Animation.AnimationId — hay que abrir el asset y leer el
@@ -441,7 +509,8 @@ local function resolveAnimId(url)
         persistResolveCache()
         return "rbxassetid://" .. real
     end
-    resolveFail[id] = true   -- no se pudo; no reintentar hasta la próxima sesión
+    resolveFail[id] = true
+    warn("[NX Anims] Resolve falló para id=" .. id .. " · se omitirá esta sesión")
     return url
 end
 
@@ -491,9 +560,14 @@ local function nxHttpGet(url)
         function() return game.HttpGet and game:HttpGet(url) end,
         function() return game.HttpGetAsync and game:HttpGetAsync(url) end,
     }
+    local lastErr
     for _, fn in ipairs(tries) do
         local ok, res = pcall(fn)
         if ok and type(res) == "string" and #res > 0 then return res end
+        if not ok then lastErr = res end
+    end
+    if lastErr then
+        warn("[NX Anims] HTTP falló: " .. tostring(lastErr):sub(1, 200) .. " · url=" .. tostring(url):sub(1, 120))
     end
     return nil
 end
@@ -744,6 +818,7 @@ local function applyFullMix()  -- aplica lo que haya en currentMix (proyección)
     end
     reloadAnimate()
     isApplied = true
+    feForceReload()
 end
 
 local function restoreOriginals()
@@ -762,6 +837,7 @@ local function restoreOriginals()
         end
     end
     reloadAnimate()
+    feCleanup()
     isApplied = false
 end
 
@@ -877,29 +953,34 @@ gui.IgnoreGuiInset = true
 gui.DisplayOrder = 9999
 gui.Parent = LP:WaitForChild("PlayerGui")
 
--- Paleta Keep Distance (glass premium · cian-azul)
+-- Dark Premium Glass UI — Design Tokens
 local C = {
-    BG       = Color3.fromRGB(18, 21, 31),
-    SURFACE  = Color3.fromRGB(26, 29, 40),
-    PANEL    = Color3.fromRGB(22, 25, 36),
-    ROW      = Color3.fromRGB(48, 54, 76),
-    ROW_HOV  = Color3.fromRGB(64, 72, 98),
-    ACCENT   = Color3.fromRGB(56, 158, 255),
-    ACCENT_2 = Color3.fromRGB(126, 208, 255),
-    TEXT_HI  = Color3.fromRGB(238, 242, 255),
-    TEXT_MID = Color3.fromRGB(168, 178, 208),
-    TEXT_LO  = Color3.fromRGB(118, 128, 158),
+    BG       = Color3.fromRGB(17, 19, 24),      -- #111318 Primary Background
+    SURFACE  = Color3.fromRGB(29, 31, 36),       -- #1D1F24 Secondary Surface
+    PANEL    = Color3.fromRGB(17, 19, 24),       -- #111318
+    ELEVATED = Color3.fromRGB(37, 38, 44),       -- #25262C Elevated Surface
+    BORDER   = Color3.fromRGB(58, 61, 69),       -- #3A3D45 Border / Outline
+    ROW      = Color3.fromRGB(29, 31, 36),       -- #1D1F24
+    ROW_HOV  = Color3.fromRGB(37, 38, 44),       -- #25262C
+    ACCENT   = Color3.fromRGB(240, 240, 242),    -- #F0F0F2 Button White
+    ACCENT_2 = Color3.fromRGB(240, 240, 242),    -- #F0F0F2
+    TEXT_HI  = Color3.fromRGB(255, 255, 255),    -- #FFFFFF 100%
+    TEXT_MID = Color3.fromRGB(255, 255, 255),    -- #FFFFFF 75% (via transparency)
+    TEXT_LO  = Color3.fromRGB(255, 255, 255),    -- #FFFFFF 55% (via transparency)
     WHITE    = Color3.fromRGB(255, 255, 255),
     ON       = Color3.fromRGB(48, 214, 132),
     ON_GLOW  = Color3.fromRGB(120, 240, 178),
-    OFF      = Color3.fromRGB(78, 84, 106),
-    STAR     = Color3.fromRGB(255, 205, 75),
-    RED      = Color3.fromRGB(233, 86, 106),
-    DISABLED = Color3.fromRGB(70, 74, 90),
+    OFF      = Color3.fromRGB(58, 61, 69),
+    STAR     = Color3.fromRGB(255, 255, 255),
+    RED      = Color3.fromRGB(255, 104, 105),    -- #FF6869 Danger Accent
+    RED_BG   = Color3.fromRGB(63, 32, 37),       -- #3F2025 Danger Surface
+    DISABLED = Color3.fromRGB(58, 61, 69),
 }
-local FONT      = Font.fromEnum(Enum.Font.Gotham)
-local FONT_SEMI = Font.fromEnum(Enum.Font.GothamMedium)
-local FONT_BOLD = Font.fromEnum(Enum.Font.GothamBold)
+-- Opacity helpers (applied via TextTransparency)
+local OP = { PRIMARY = 0, SECONDARY = 0.25, PLACEHOLDER = 0.45, DISABLED = 0.60 }
+local FONT      = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular)
+local FONT_SEMI = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium)
+local FONT_BOLD = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
 
 local DUR_FAST, DUR_MED, DUR_SLOW = 0.12, 0.20, 0.34
 
@@ -912,17 +993,22 @@ local function stroke(inst, col, th, tr)
     s.Color = col; s.Thickness = th or 1; s.Transparency = tr or 0
     s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border; s.Parent = inst; return s
 end
-local function glassStroke(inst, tr, th)
-    local s = stroke(inst, C.WHITE, th or 1.2, tr or 0.6)
-    local g = Instance.new("UIGradient", s)
-    g.Rotation = 90
-    g.Color = ColorSequence.new(Color3.fromRGB(150, 200, 255), Color3.fromRGB(30, 40, 62))
+local function glassStroke(inst, _tr, _th)
+    local s = Instance.new("UIStroke")
+    s.Thickness = _th or 1; s.Transparency = _tr or 0.2
+    s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border; s.Parent = inst
+    local g = Instance.new("UIGradient", s); g.Rotation = 150
+    g.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 85, 100)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(40, 42, 50)),
+    })
     return s
 end
 local function specular(parent, y, h, tr)
+    if not parent then return end
     local s = Instance.new("Frame")
-    s.Size = UDim2.new(1, -16, 0, h or 1); s.Position = UDim2.new(0, 8, 0, y or 1)
-    s.BackgroundColor3 = C.WHITE; s.BackgroundTransparency = tr or 0.6
+    s.Size = UDim2.new(0.6, 0, 0, h or 1); s.Position = UDim2.new(0.2, 0, 0, y or 1)
+    s.BackgroundColor3 = Color3.fromRGB(255, 255, 255); s.BackgroundTransparency = tr or 0.88
     s.BorderSizePixel = 0; s.Active = false; s.Parent = parent
     corner(s, math.floor((h or 1) / 2))
     local g = Instance.new("UIGradient", s)
@@ -943,16 +1029,24 @@ local function tween(inst, t, props, style, dir)
 end
 local function addPress(btn)
     local sc = Instance.new("UIScale"); sc.Parent = btn
-    btn.MouseButton1Down:Connect(function() tween(sc, 0.08, {Scale = 0.96}) end)
-    btn.MouseButton1Up:Connect(function() tween(sc, 0.14, {Scale = 1}, Enum.EasingStyle.Back) end)
-    btn.MouseLeave:Connect(function() tween(sc, 0.12, {Scale = 1}) end)
+    btn.MouseButton1Down:Connect(function()
+        sc.Scale = 0.97
+        local st = btn:FindFirstChildWhichIsA("UIStroke")
+        if st then
+            local origT = st.Transparency
+            st.Transparency = math.max(0, origT - 0.3)
+            task.delay(0.12, function() if st and st.Parent then st.Transparency = origT end end)
+        end
+    end)
+    btn.MouseButton1Up:Connect(function() sc.Scale = 1 end)
+    btn.MouseLeave:Connect(function() sc.Scale = 1 end)
     return sc
 end
 local function thumbUrl(bid) return "rbxthumb://type=BundleThumbnail&id=" .. tostring(bid) .. "&w=150&h=150" end
 local function makeThumb(sz, radius)
     local holder = Instance.new("Frame")
     holder.Size = UDim2.new(0, sz, 0, sz); holder.BackgroundColor3 = C.BG; holder.BorderSizePixel = 0
-    corner(holder, radius or 8); stroke(holder, C.ACCENT, 1, 0.55)
+    corner(holder, radius or 8); stroke(holder, C.BORDER, 1, 0.3)
     local img = Instance.new("ImageLabel")
     img.Size = UDim2.new(1, 0, 1, 0); img.BackgroundTransparency = 1
     img.ScaleType = Enum.ScaleType.Crop; img.Image = ""; img.Parent = holder
@@ -963,14 +1057,20 @@ local function mkButton(parent, text, w, h, kind)
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(0, w, 0, h); b.AutoButtonColor = false; b.FontFace = FONT_SEMI
     b.Text = text; b.TextSize = 13; b.BorderSizePixel = 0; b.Parent = parent
-    corner(b, 9)
+    corner(b, 8)
     local base, txt, strokeCol, baseT
-    if kind == "primary" then base = C.ACCENT; baseT = 0.1;  txt = C.WHITE; strokeCol = C.ACCENT_2
-    elseif kind == "danger" then base = C.RED; baseT = 0.72; txt = C.RED;   strokeCol = C.RED
-    else base = C.ROW; baseT = 0.0; txt = C.TEXT_HI; strokeCol = C.WHITE end
+    if kind == "primary" then
+        base = C.ACCENT; baseT = 0; txt = C.BG; strokeCol = C.ACCENT
+    elseif kind == "danger" then
+        base = C.RED_BG; baseT = 0; txt = C.RED; strokeCol = C.RED
+        stroke(b, strokeCol, 1, 0.6)
+    else
+        base = C.ELEVATED; baseT = 0; txt = C.WHITE; strokeCol = C.BORDER
+        stroke(b, strokeCol, 1, 0.3)
+    end
     b.BackgroundColor3 = base; b.BackgroundTransparency = baseT; b.TextColor3 = txt
-    stroke(b, strokeCol, 1, kind == "primary" and 0.3 or 0.6)
-    b.MouseEnter:Connect(function() tween(b, DUR_FAST, {BackgroundTransparency = math.max(0, baseT - 0.18)}) end)
+    if kind == "primary" then end -- no stroke on primary
+    b.MouseEnter:Connect(function() tween(b, DUR_FAST, {BackgroundTransparency = 0.15}) end)
     b.MouseLeave:Connect(function() tween(b, DUR_FAST, {BackgroundTransparency = baseT}) end)
     addPress(b)
     return b
@@ -995,112 +1095,114 @@ main.Name = "Main"
 main.Size = UDim2.new(0, DEF_W, 0, DEF_H)
 main.Position = UDim2.new(0.5, -DEF_W/2, 0.5, -DEF_H/2)
 main.BackgroundColor3 = C.BG
-main.BackgroundTransparency = 0.04
+main.BackgroundTransparency = 0.06
 main.BorderSizePixel = 0
 main.Active = true
 main.Visible = false
 main.Parent = gui
-corner(main, 16)
-glassStroke(main, 0.12, 1.6)
-local mainScale = Instance.new("UIScale"); mainScale.Scale = 1; mainScale.Parent = main
-
--- glow de acento superior
-local topGlow = Instance.new("Frame", main)
-topGlow.Size = UDim2.new(1, 0, 0, 96); topGlow.BackgroundColor3 = C.ACCENT
-topGlow.BorderSizePixel = 0; topGlow.ZIndex = 0; topGlow.Active = false
+corner(main, 14)
 do
-    local g = Instance.new("UIGradient", topGlow); g.Rotation = 90
-    g.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.74), NumberSequenceKeypoint.new(1, 1) })
+    local mainStroke = Instance.new("UIStroke")
+    mainStroke.Thickness = 1.2; mainStroke.Transparency = 0.3
+    mainStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border; mainStroke.Parent = main
+    local sg = Instance.new("UIGradient", mainStroke); sg.Rotation = 160
+    sg.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(90, 95, 110)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(50, 53, 62)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(35, 37, 44)),
+    })
 end
-specular(main, 1, 1, 0.4)
+-- top ambient glow
+do
+    local topGlow = Instance.new("Frame", main)
+    topGlow.Size = UDim2.new(1, 0, 0, 80); topGlow.BackgroundColor3 = Color3.fromRGB(60, 65, 85)
+    topGlow.BorderSizePixel = 0; topGlow.ZIndex = 0; topGlow.Active = false
+    corner(topGlow, 14)
+    local g = Instance.new("UIGradient", topGlow); g.Rotation = 90
+    g.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.82),
+        NumberSequenceKeypoint.new(0.6, 0.96),
+        NumberSequenceKeypoint.new(1, 1),
+    })
+end
+local mainScale = Instance.new("UIScale"); mainScale.Scale = 1; mainScale.Parent = main
 
 -- ================= HEADER =================
 local HEAD_H = 48
 local header = Instance.new("Frame", main)
 header.Size = UDim2.new(1, 0, 0, HEAD_H); header.BackgroundTransparency = 1; header.Active = true
 
--- badge NX (logo · solo texto)
-local nxBadge = Instance.new("Frame", header)
-nxBadge.Size = UDim2.new(0, 34, 0, 22); nxBadge.Position = UDim2.new(0, 16, 0.5, -11)
-nxBadge.BackgroundColor3 = C.WHITE; nxBadge.BackgroundTransparency = 0.04; nxBadge.BorderSizePixel = 0
-corner(nxBadge, 7)
+-- badge NX
 do
-    local bg = Instance.new("UIGradient", nxBadge); bg.Rotation = 120
-    bg.Color = ColorSequence.new(Color3.fromRGB(30,42,66), Color3.fromRGB(13,18,30))
-    local ns = stroke(nxBadge, C.WHITE, 1.2, 0.25)
-    local sg = Instance.new("UIGradient", ns); sg.Rotation = 90
-    sg.Color = ColorSequence.new(Color3.fromRGB(120,200,255), Color3.fromRGB(0,110,220))
+    local nxBadge = Instance.new("Frame", header)
+    nxBadge.Size = UDim2.new(0, 34, 0, 22); nxBadge.Position = UDim2.new(0, 16, 0.5, -11)
+    nxBadge.BackgroundColor3 = C.WHITE; nxBadge.BackgroundTransparency = 0; nxBadge.BorderSizePixel = 0
+    corner(nxBadge, 6)
+    local nxTxt = Instance.new("TextLabel", nxBadge)
+    nxTxt.BackgroundTransparency = 1; nxTxt.Size = UDim2.new(1,0,1,0)
+    nxTxt.FontFace = FONT_BOLD; nxTxt.Text = "NX"; nxTxt.TextSize = 13; nxTxt.TextColor3 = C.BG
+    local hTitle = Instance.new("TextLabel", header)
+    hTitle.BackgroundTransparency = 1; hTitle.Position = UDim2.new(0, 60, 0, 0); hTitle.Size = UDim2.new(1, -150, 1, 0)
+    hTitle.FontFace = FONT_BOLD; hTitle.Text = "Animaciones"; hTitle.TextSize = 16; hTitle.TextColor3 = C.WHITE
+    hTitle.TextXAlignment = Enum.TextXAlignment.Left
 end
-local nxTxt = Instance.new("TextLabel", nxBadge)
-nxTxt.BackgroundTransparency = 1; nxTxt.Size = UDim2.new(1,0,1,0)
-nxTxt.FontFace = FONT_BOLD; nxTxt.Text = "NX"; nxTxt.TextSize = 13; nxTxt.TextColor3 = C.WHITE
 
-local hTitle = Instance.new("TextLabel", header)
-hTitle.BackgroundTransparency = 1; hTitle.Position = UDim2.new(0, 60, 0, 0); hTitle.Size = UDim2.new(1, -150, 1, 0)
-hTitle.FontFace = FONT_BOLD; hTitle.Text = "Animaciones"; hTitle.TextSize = 15; hTitle.TextColor3 = C.TEXT_HI
-hTitle.TextXAlignment = Enum.TextXAlignment.Left
-
--- botón cerrar (X limpia)
+-- botón cerrar
 local closeBtn = Instance.new("TextButton", header)
 closeBtn.Size = UDim2.new(0, 28, 0, 28); closeBtn.Position = UDim2.new(1, -34, 0.5, -14)
-closeBtn.BackgroundColor3 = C.RED; closeBtn.BackgroundTransparency = 1; closeBtn.BorderSizePixel = 0
-closeBtn.Text = "X"; closeBtn.TextColor3 = C.TEXT_MID; closeBtn.FontFace = FONT_BOLD; closeBtn.TextSize = 14
-closeBtn.AutoButtonColor = false
+closeBtn.BackgroundColor3 = C.ELEVATED; closeBtn.BackgroundTransparency = 1; closeBtn.BorderSizePixel = 0
+closeBtn.Text = utf8.char(215); closeBtn.TextSize = 18; closeBtn.FontFace = FONT_BOLD
+closeBtn.TextColor3 = C.WHITE; closeBtn.TextTransparency = OP.SECONDARY; closeBtn.AutoButtonColor = false
 corner(closeBtn, 8)
 -- botón minimizar
 local minBtn = Instance.new("TextButton", header)
 minBtn.Size = UDim2.new(0, 28, 0, 28); minBtn.Position = UDim2.new(1, -66, 0.5, -14)
 minBtn.BackgroundColor3 = C.WHITE; minBtn.BackgroundTransparency = 1; minBtn.BorderSizePixel = 0
-minBtn.Text = "—"; minBtn.TextColor3 = C.TEXT_MID; minBtn.FontFace = FONT_BOLD; minBtn.TextSize = 15
+minBtn.Text = "—"; minBtn.TextColor3 = C.WHITE; minBtn.TextTransparency = OP.SECONDARY; minBtn.FontFace = FONT_SEMI; minBtn.TextSize = 15
 minBtn.AutoButtonColor = false
 corner(minBtn, 8)
 
-local hLine = Instance.new("Frame", main)
+do local hLine = Instance.new("Frame", main)
 hLine.Size = UDim2.new(1, -28, 0, 1); hLine.Position = UDim2.new(0, 14, 0, HEAD_H - 1)
-hLine.BackgroundColor3 = C.WHITE; hLine.BackgroundTransparency = 0.85; hLine.BorderSizePixel = 0
-do
-    local g = Instance.new("UIGradient", hLine)
-    g.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0,1), NumberSequenceKeypoint.new(0.5,0), NumberSequenceKeypoint.new(1,1) })
-end
+hLine.BackgroundColor3 = C.BORDER; hLine.BackgroundTransparency = 0.3; hLine.BorderSizePixel = 0 end
 
 -- ================= TAB STRIP (3 secciones) =================
 local TABS = { {id="anims", label="Explorar"}, {id="fav", label="Favoritos"}, {id="mix", label="Mix"} }
 local TAB_Y, TAB_H = HEAD_H + 8, 34
 local tabStrip = Instance.new("Frame", main)
 tabStrip.Position = UDim2.new(0, 14, 0, TAB_Y); tabStrip.Size = UDim2.new(1, -28, 0, TAB_H)
-tabStrip.BackgroundColor3 = C.SURFACE; tabStrip.BackgroundTransparency = 0.15; tabStrip.BorderSizePixel = 0
-corner(tabStrip, 10); glassStroke(tabStrip, 0.75, 1)
+tabStrip.BackgroundColor3 = C.SURFACE; tabStrip.BackgroundTransparency = 0.05; tabStrip.BorderSizePixel = 0
+corner(tabStrip, 10); glassStroke(tabStrip, 0.35, 1)
 
 local tabInd = Instance.new("Frame", tabStrip)
 tabInd.Size = UDim2.new(1/3, -8, 1, -8); tabInd.Position = UDim2.new(0, 4, 0, 4)
-tabInd.BackgroundColor3 = C.ACCENT; tabInd.BackgroundTransparency = 0.78; tabInd.BorderSizePixel = 0
-corner(tabInd, 8); stroke(tabInd, C.ACCENT, 1.2, 0.45)
+tabInd.BackgroundColor3 = C.ELEVATED; tabInd.BackgroundTransparency = 0; tabInd.BorderSizePixel = 0
+corner(tabInd, 8); stroke(tabInd, C.BORDER, 1, 0.2)
 
 local tabButtons = {}
 for i, t in ipairs(TABS) do
     local b = Instance.new("TextButton", tabStrip)
     b.Size = UDim2.new(1/3, 0, 1, 0); b.Position = UDim2.new((i-1)/3, 0, 0, 0)
     b.BackgroundTransparency = 1; b.AutoButtonColor = false; b.Text = t.label
-    b.FontFace = FONT_SEMI; b.TextSize = 13; b.TextColor3 = C.TEXT_LO
+    b.FontFace = FONT_SEMI; b.TextSize = 13; b.TextColor3 = C.WHITE; b.TextTransparency = OP.PLACEHOLDER
     b.MouseButton1Click:Connect(function() switchTab(t.id) end)
     tabButtons[t.id] = { btn = b, index = i }
 end
 
 -- ================= CONTENT =================
-local CONTENT_Y = TAB_Y + TAB_H + 8
 local content = Instance.new("Frame", main)
-content.Position = UDim2.new(0, 0, 0, CONTENT_Y); content.Size = UDim2.new(1, 0, 1, -CONTENT_Y)
+do local CONTENT_Y = TAB_Y + TAB_H + 8
+content.Position = UDim2.new(0, 0, 0, CONTENT_Y); content.Size = UDim2.new(1, 0, 1, -CONTENT_Y) end
 content.BackgroundTransparency = 1; content.ClipsDescendants = true
 
-local function newPage()
+local pageAnims, pageFav, pageMix
+do local function newPage()
     local p = Instance.new("Frame", content)
     p.Size = UDim2.new(1, 0, 1, 0); p.BackgroundTransparency = 1; p.Visible = false
     pad(p, 14, 12, 10, 12)
     return p
 end
-local pageAnims = newPage()
-local pageFav   = newPage()
-local pageMix   = newPage()
+pageAnims = newPage(); pageFav = newPage(); pageMix = newPage() end
 local pageOf = { anims = pageAnims, fav = pageFav, mix = pageMix }
 
 -- ========================================================================
@@ -1128,58 +1230,58 @@ local function makeVirtualList(parent, posY, onClick, onFav, opts)
     local sf = Instance.new("ScrollingFrame", parent)
     sf.BackgroundTransparency = 1; sf.BorderSizePixel = 0
     sf.Position = UDim2.new(0, 0, 0, posY); sf.Size = UDim2.new(1, 0, 1, -posY)
-    sf.ScrollBarThickness = 4; sf.ScrollBarImageColor3 = C.ACCENT; sf.ScrollBarImageTransparency = 0.3
+    sf.ScrollBarThickness = 4; sf.ScrollBarImageColor3 = C.BORDER; sf.ScrollBarImageTransparency = 0.2
     sf.CanvasSize = UDim2.new(0, 0, 0, 0); sf.ScrollingDirection = Enum.ScrollingDirection.Y
 
     local emptyLbl = Instance.new("TextLabel", sf)
     emptyLbl.BackgroundTransparency = 1; emptyLbl.Size = UDim2.new(1, 0, 0, 60); emptyLbl.Position = UDim2.new(0, 0, 0, 24)
-    emptyLbl.FontFace = FONT; emptyLbl.Text = ""; emptyLbl.TextSize = 13; emptyLbl.TextColor3 = C.TEXT_MID
+    emptyLbl.FontFace = FONT; emptyLbl.Text = ""; emptyLbl.TextSize = 13; emptyLbl.TextColor3 = C.WHITE; emptyLbl.TextTransparency = OP.PLACEHOLDER
     emptyLbl.TextWrapped = true; emptyLbl.Visible = false; emptyLbl.ZIndex = 3
 
     local pool, data = {}, {}
 
     local function createRow()
         local f = Instance.new("TextButton", sf)
-        f.Size = UDim2.new(1, -10, 0, ROW_H - 6); f.BackgroundColor3 = C.ROW; f.BackgroundTransparency = 0.0
+        f.Size = UDim2.new(1, -10, 0, ROW_H - 6); f.BackgroundColor3 = C.SURFACE; f.BackgroundTransparency = 0.03
         f.AutoButtonColor = false; f.Text = ""; f.Visible = false
         corner(f, 12)
-        local st = glassStroke(f, 0.62, 1.1)
-        local stAccent = stroke(f, C.ACCENT, 1.4, 0.25); stAccent.Enabled = false
-        specular(f, 1, 1, 0.7)
+        local st = glassStroke(f, 0.45, 1)
+        local stAccent = stroke(f, C.WHITE, 1.2, 0.5); stAccent.Enabled = false
+        specular(f, 1, 1, 0.92)
         local th, img = makeThumb(48, 9); th.Position = UDim2.new(0, 9, 0.5, -24); th.Parent = f
         local nm = Instance.new("TextLabel", f)
         nm.BackgroundTransparency = 1; nm.Position = UDim2.new(0, 66, 0, 11); nm.Size = UDim2.new(1, -(66 + rightPad), 0, 20)
-        nm.FontFace = FONT_SEMI; nm.Text = ""; nm.TextSize = 14; nm.TextColor3 = C.TEXT_HI
+        nm.FontFace = FONT_SEMI; nm.Text = ""; nm.TextSize = 14; nm.TextColor3 = C.WHITE
         nm.TextXAlignment = Enum.TextXAlignment.Left; nm.TextTruncate = Enum.TextTruncate.AtEnd
         local sub = Instance.new("TextLabel", f)
         sub.BackgroundTransparency = 1; sub.Position = UDim2.new(0, 66, 0, 33); sub.Size = UDim2.new(1, -(66 + rightPad), 0, 16)
-        sub.FontFace = FONT; sub.Text = ""; sub.TextSize = 11; sub.TextColor3 = C.TEXT_MID
+        sub.FontFace = FONT; sub.Text = ""; sub.TextSize = 11; sub.TextColor3 = C.WHITE; sub.TextTransparency = OP.SECONDARY
         sub.TextXAlignment = Enum.TextXAlignment.Left; sub.TextTruncate = Enum.TextTruncate.AtEnd
 
         -- ☆ favorito (opcional)
         local star = Instance.new("TextButton", f)
         star.AnchorPoint = Vector2.new(1, 0.5); star.Size = UDim2.new(0, 30, 0, 30)
         star.Position = UDim2.new(1, showAct and -86 or -12, 0.5, 0)
-        star.BackgroundTransparency = 1; star.FontFace = FONT_BOLD; star.Text = "☆"; star.TextSize = 18
-        star.TextColor3 = C.TEXT_LO; star.AutoButtonColor = false; star.Visible = showStar
+        star.BackgroundTransparency = 1; star.FontFace = FONT_BOLD; star.Text = utf8.char(9734); star.TextSize = 18
+        star.TextColor3 = C.WHITE; star.TextTransparency = OP.PLACEHOLDER; star.AutoButtonColor = false; star.Visible = showStar
 
         -- acción "Aplicar" (pill) ó marcador de selección (mixer)
         local act = Instance.new("TextButton", f)
         act.AnchorPoint = Vector2.new(1, 0.5); act.Position = UDim2.new(1, -12, 0.5, 0)
         act.FontFace = FONT_SEMI; act.AutoButtonColor = false
         if showAct then
-            act.Size = UDim2.new(0, 72, 0, 30); act.BackgroundColor3 = C.ACCENT; act.BackgroundTransparency = 0.82
-            act.Text = actLabel; act.TextSize = 12; act.TextColor3 = C.ACCENT_2
-            corner(act, 8); stroke(act, C.ACCENT, 1, 0.45)
+            act.Size = UDim2.new(0, 72, 0, 30); act.BackgroundColor3 = C.ACCENT; act.BackgroundTransparency = 0
+            act.Text = actLabel; act.TextSize = 12; act.TextColor3 = C.BG
+            corner(act, 8)
         else
             act.Size = UDim2.new(0, 26, 0, 26); act.BackgroundTransparency = 1
-            act.Text = ""; act.TextSize = 16; act.TextColor3 = C.ACCENT; act.Active = false
+            act.Text = ""; act.TextSize = 16; act.TextColor3 = C.WHITE; act.Active = false
         end
 
         -- label de divider (oculto por defecto)
         local divLbl = Instance.new("TextLabel", f)
         divLbl.BackgroundTransparency = 1; divLbl.Position = UDim2.new(0, 12, 0, 0); divLbl.Size = UDim2.new(1, -24, 1, 0)
-        divLbl.FontFace = FONT_BOLD; divLbl.Text = ""; divLbl.TextSize = 11; divLbl.TextColor3 = C.ACCENT_2
+        divLbl.FontFace = FONT_BOLD; divLbl.Text = ""; divLbl.TextSize = 11; divLbl.TextColor3 = C.WHITE; divLbl.TextTransparency = OP.SECONDARY
         divLbl.TextXAlignment = Enum.TextXAlignment.Left; divLbl.TextYAlignment = Enum.TextYAlignment.Bottom
         divLbl.Visible = false
 
@@ -1188,11 +1290,11 @@ local function makeVirtualList(parent, posY, onClick, onFav, opts)
 
         f.MouseEnter:Connect(function()
             if r.isDiv then return end
-            tween(f, DUR_FAST, {BackgroundColor3 = C.ROW_HOV})
+            tween(f, DUR_FAST, {BackgroundColor3 = C.ELEVATED})
         end)
         f.MouseLeave:Connect(function()
             if r.isDiv then return end
-            tween(f, DUR_FAST, {BackgroundColor3 = r.active and C.ROW_HOV or C.ROW})
+            tween(f, DUR_FAST, {BackgroundColor3 = r.active and C.ELEVATED or C.SURFACE})
         end)
         addPress(f)
         f.MouseButton1Click:Connect(function()
@@ -1211,8 +1313,9 @@ local function makeVirtualList(parent, posY, onClick, onFav, opts)
                 if r.isDiv or not r.bid then return end
                 toggleFav(r.bid)
                 local fav = favorites[r.bid] ~= nil
-                r.star.Text = fav and "★" or "☆"
-                r.star.TextColor3 = fav and C.STAR or C.TEXT_LO
+                r.star.Text = fav and utf8.char(9733) or utf8.char(9734)
+                r.star.TextColor3 = C.WHITE
+                r.star.TextTransparency = fav and OP.PRIMARY or OP.PLACEHOLDER
                 if onFav then onFav() end
             end)
         end
@@ -1253,14 +1356,15 @@ local function makeVirtualList(parent, posY, onClick, onFav, opts)
         local active = isActive and isActive(bid) or false
         r.active = active
         r.stAccent.Enabled = active
-        r.frame.BackgroundColor3 = active and C.ROW_HOV or C.ROW
-        if not showAct then         -- marcador de selección (mixer)
-            r.act.Text = active and "✓" or ""
+        r.frame.BackgroundColor3 = active and C.ELEVATED or C.SURFACE
+        if not showAct then
+            r.act.Text = active and ">" or ""
         end
         if showStar then
             local fav = favorites[bid] ~= nil
-            r.star.Text = fav and "★" or "☆"
-            r.star.TextColor3 = fav and C.STAR or C.TEXT_LO
+            r.star.Text = fav and utf8.char(9733) or utf8.char(9734)
+            r.star.TextColor3 = C.WHITE
+            r.star.TextTransparency = fav and OP.PRIMARY or OP.PLACEHOLDER
         end
     end
 
@@ -1289,34 +1393,35 @@ end
 -- ========================================================================
 -- card ACTIVO (estado actual + acciones)
 local card = Instance.new("Frame", pageAnims)
-card.Size = UDim2.new(1, 0, 0, 96); card.Position = UDim2.new(0, 0, 0, 0)
-card.BackgroundColor3 = C.ROW; card.BackgroundTransparency = 0.0; card.BorderSizePixel = 0
-corner(card, 12); glassStroke(card, 0.55, 1.2); specular(card, 1, 1, 0.6)
+card.Size = UDim2.new(1, 0, 0, 112); card.Position = UDim2.new(0, 0, 0, 0)
+card.BackgroundColor3 = C.SURFACE; card.BackgroundTransparency = 0.05; card.BorderSizePixel = 0
+corner(card, 12); glassStroke(card, 0.25, 1); specular(card, 1, 1, 0.9)
 local cardThumb, cardThumbImg = makeThumb(56, 11); cardThumb.Position = UDim2.new(0, 12, 0, 12); cardThumb.Parent = card
 local cardName = Instance.new("TextLabel", card)
 cardName.BackgroundTransparency = 1; cardName.Position = UDim2.new(0, 76, 0, 12); cardName.Size = UDim2.new(1, -90, 0, 20)
-cardName.FontFace = FONT_BOLD; cardName.Text = "Sin animación"; cardName.TextSize = 15; cardName.TextColor3 = C.TEXT_HI
+cardName.FontFace = FONT_BOLD; cardName.Text = "Sin animación"; cardName.TextSize = 15; cardName.TextColor3 = C.WHITE
 cardName.TextXAlignment = Enum.TextXAlignment.Left; cardName.TextTruncate = Enum.TextTruncate.AtEnd
 local cardSub = Instance.new("TextLabel", card)
 cardSub.BackgroundTransparency = 1; cardSub.Position = UDim2.new(0, 76, 0, 34); cardSub.Size = UDim2.new(1, -90, 0, 16)
-cardSub.FontFace = FONT; cardSub.Text = "default"; cardSub.TextSize = 11; cardSub.TextColor3 = C.TEXT_MID
+cardSub.FontFace = FONT; cardSub.Text = "default"; cardSub.TextSize = 11; cardSub.TextColor3 = C.WHITE; cardSub.TextTransparency = OP.SECONDARY
 cardSub.TextXAlignment = Enum.TextXAlignment.Left; cardSub.TextTruncate = Enum.TextTruncate.AtEnd
 local btnApply = mkButton(card, "Aplicar", 96, 28, "primary");     btnApply.Position = UDim2.new(0, 12, 1, -38)
-local btnReset = mkButton(card, "🔄 Restaurar", 112, 28, "danger"); btnReset.Position = UDim2.new(0, 114, 1, -38)
+local btnReset = mkButton(card, "Restaurar", 100, 28, "danger"); btnReset.Position = UDim2.new(0, 114, 1, -38)
 local btnAuto  = mkButton(card, "Auto: ON", 84, 28, "ghost");      btnAuto.AnchorPoint = Vector2.new(1,0); btnAuto.Position = UDim2.new(1, -12, 1, -38)
 
 -- buscador
-local searchBox = Instance.new("Frame", pageAnims)
-searchBox.Position = UDim2.new(0, 0, 0, 106); searchBox.Size = UDim2.new(1, 0, 0, 34)
-searchBox.BackgroundColor3 = C.SURFACE; searchBox.BackgroundTransparency = 0.1; searchBox.BorderSizePixel = 0
-corner(searchBox, 10); local searchStroke = glassStroke(searchBox, 0.7, 1)
-local search = Instance.new("TextBox", searchBox)
+local searchStroke, search
+do local searchBox = Instance.new("Frame", pageAnims)
+searchBox.Position = UDim2.new(0, 0, 0, 122); searchBox.Size = UDim2.new(1, 0, 0, 34)
+searchBox.BackgroundColor3 = C.SURFACE; searchBox.BackgroundTransparency = 0; searchBox.BorderSizePixel = 0
+corner(searchBox, 10); searchStroke = stroke(searchBox, C.BORDER, 1, 0.3)
+search = Instance.new("TextBox", searchBox)
 search.BackgroundTransparency = 1; search.Position = UDim2.new(0, 14, 0, 0); search.Size = UDim2.new(1, -26, 1, 0)
-search.FontFace = FONT; search.PlaceholderText = "Buscar  ·  o pega un ID/link de pack  ·  o !all"; search.PlaceholderColor3 = C.TEXT_LO
-search.Text = ""; search.TextColor3 = C.TEXT_HI; search.TextSize = 14; search.TextXAlignment = Enum.TextXAlignment.Left
-search.ClearTextOnFocus = false
+search.FontFace = FONT; search.PlaceholderText = "Buscar  ·  o pega un ID/link de pack  ·  o !all"; search.PlaceholderColor3 = Color3.fromRGB(255,255,255)
+search.Text = ""; search.TextColor3 = C.WHITE; search.TextSize = 14; search.TextTransparency = 0; search.TextXAlignment = Enum.TextXAlignment.Left
+search.ClearTextOnFocus = false end
 
-local animsList = makeVirtualList(pageAnims, 150,
+local animsList = makeVirtualList(pageAnims, 166,
     function(bid) applyFull(bid) end,
     function() refreshActiveCard() end,
     { showStar = true, showAct = true, actLabel = "Aplicar" })  -- Explorar: solo ⭐ + Aplicar, sin estado activo
@@ -1324,18 +1429,18 @@ local animsList = makeVirtualList(pageAnims, 150,
 -- ========================================================================
 -- =====================  PÁGINA: FAVORITOS  =============================
 -- ========================================================================
-local favTitle = Instance.new("TextLabel", pageFav)
+do local favTitle = Instance.new("TextLabel", pageFav)
 favTitle.BackgroundTransparency = 1; favTitle.Position = UDim2.new(0, 0, 0, 0); favTitle.Size = UDim2.new(1, -120, 0, 22)
-favTitle.FontFace = FONT_BOLD; favTitle.Text = "Favoritos"; favTitle.TextSize = 18; favTitle.TextColor3 = C.TEXT_HI
-favTitle.TextXAlignment = Enum.TextXAlignment.Left
+favTitle.FontFace = FONT_BOLD; favTitle.Text = "Favoritos"; favTitle.TextSize = 18; favTitle.TextColor3 = C.WHITE
+favTitle.TextXAlignment = Enum.TextXAlignment.Left end
 local favCount = Instance.new("TextLabel", pageFav)
 favCount.AnchorPoint = Vector2.new(1, 0); favCount.Position = UDim2.new(1, 0, 0, 5); favCount.Size = UDim2.new(0, 160, 0, 16)
-favCount.FontFace = FONT; favCount.Text = ""; favCount.TextSize = 11; favCount.TextColor3 = C.TEXT_MID
+favCount.FontFace = FONT; favCount.Text = ""; favCount.TextSize = 11; favCount.TextColor3 = C.WHITE; favCount.TextTransparency = OP.SECONDARY
 favCount.TextXAlignment = Enum.TextXAlignment.Right
-local favHint = Instance.new("TextLabel", pageFav)
+do local favHint = Instance.new("TextLabel", pageFav)
 favHint.BackgroundTransparency = 1; favHint.Position = UDim2.new(0, 0, 0, 24); favHint.Size = UDim2.new(1, 0, 0, 14)
-favHint.FontFace = FONT; favHint.Text = "Más recientes primero"; favHint.TextSize = 10; favHint.TextColor3 = C.TEXT_LO
-favHint.TextXAlignment = Enum.TextXAlignment.Left
+favHint.FontFace = FONT; favHint.Text = "Más recientes primero"; favHint.TextSize = 10; favHint.TextColor3 = C.WHITE; favHint.TextTransparency = OP.PLACEHOLDER
+favHint.TextXAlignment = Enum.TextXAlignment.Left end
 
 local favList = makeVirtualList(pageFav, 44,
     function(bid) applyFull(bid) end,
@@ -1345,28 +1450,30 @@ local favList = makeVirtualList(pageFav, 44,
 -- ========================================================================
 -- =====================  PÁGINA: MIX (acordeón inline)  =================
 -- ========================================================================
-local mixTitle = Instance.new("TextLabel", pageMix)
+local btnSelAll, btnApplySlots
+do local mixTitle = Instance.new("TextLabel", pageMix)
 mixTitle.BackgroundTransparency = 1; mixTitle.Position = UDim2.new(0, 0, 0, 0); mixTitle.Size = UDim2.new(1, -100, 0, 22)
-mixTitle.FontFace = FONT_BOLD; mixTitle.Text = "Mezclador"; mixTitle.TextSize = 16; mixTitle.TextColor3 = C.TEXT_HI
+mixTitle.FontFace = FONT_BOLD; mixTitle.Text = "Mezclador"; mixTitle.TextSize = 16; mixTitle.TextColor3 = C.WHITE
 mixTitle.TextXAlignment = Enum.TextXAlignment.Left
 local mixHint = Instance.new("TextLabel", pageMix)
 mixHint.BackgroundTransparency = 1; mixHint.Position = UDim2.new(0, 0, 0, 24); mixHint.Size = UDim2.new(1, 0, 0, 14)
 mixHint.FontFace = FONT; mixHint.Text = "Toca una ranura para elegir su pack · el Mix es fijo"
-mixHint.TextSize = 10; mixHint.TextColor3 = C.TEXT_LO; mixHint.TextXAlignment = Enum.TextXAlignment.Left
+mixHint.TextSize = 10; mixHint.TextColor3 = C.WHITE; mixHint.TextTransparency = OP.PLACEHOLDER; mixHint.TextXAlignment = Enum.TextXAlignment.Left end
 
-local mixBtns = Instance.new("Frame", pageMix)
+do local mixBtns = Instance.new("Frame", pageMix)
 mixBtns.BackgroundTransparency = 1; mixBtns.Position = UDim2.new(0, 0, 0, 44); mixBtns.Size = UDim2.new(1, 0, 0, 32)
-local btnSelAll = mkButton(mixBtns, "Copiar a todas", 150, 32, "ghost"); btnSelAll.Position = UDim2.new(0, 0, 0, 0)
-local btnApplySlots = mkButton(mixBtns, "Aplicar Mix", 130, 32, "primary"); btnApplySlots.AnchorPoint = Vector2.new(1,0); btnApplySlots.Position = UDim2.new(1, 0, 0, 0)
+btnSelAll = mkButton(mixBtns, "Copiar a todas", 150, 32, "ghost"); btnSelAll.Position = UDim2.new(0, 0, 0, 0)
+btnApplySlots = mkButton(mixBtns, "Aplicar Mix", 130, 32, "primary"); btnApplySlots.AnchorPoint = Vector2.new(1,0); btnApplySlots.Position = UDim2.new(1, 0, 0, 0)
+end
 
 local mixScroll = Instance.new("ScrollingFrame", pageMix)
 mixScroll.BackgroundTransparency = 1; mixScroll.BorderSizePixel = 0
 mixScroll.Position = UDim2.new(0, 0, 0, 84); mixScroll.Size = UDim2.new(1, 0, 1, -84)
-mixScroll.ScrollBarThickness = 4; mixScroll.ScrollBarImageColor3 = C.ACCENT; mixScroll.ScrollBarImageTransparency = 0.3
+mixScroll.ScrollBarThickness = 4; mixScroll.ScrollBarImageColor3 = C.BORDER; mixScroll.ScrollBarImageTransparency = 0.3
 mixScroll.CanvasSize = UDim2.new(0, 0, 0, 0); mixScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 mixScroll.ClipsDescendants = true
-local mixLayout = Instance.new("UIListLayout", mixScroll); mixLayout.Padding = UDim.new(0, 6); mixLayout.SortOrder = Enum.SortOrder.LayoutOrder
-local mixPad = Instance.new("UIPadding", mixScroll); mixPad.PaddingBottom = UDim.new(0, 6)
+do local mixLayout = Instance.new("UIListLayout", mixScroll); mixLayout.Padding = UDim.new(0, 6); mixLayout.SortOrder = Enum.SortOrder.LayoutOrder
+local mixPad = Instance.new("UIPadding", mixScroll); mixPad.PaddingBottom = UDim.new(0, 6) end
 
 local SLOT_H = 50
 local DRAWER_MIN, DRAWER_MAX = 200, 340   -- alto TOTAL del acordeón (header + drawer)
@@ -1400,9 +1507,9 @@ for i, atype in ipairs(ANIM_TYPES) do
     -- contenedor (cabecera + cajón), clip para el efecto acordeón
     local cont = Instance.new("Frame", mixScroll)
     cont.Size = UDim2.new(1, -6, 0, SLOT_H); cont.LayoutOrder = i
-    cont.BackgroundColor3 = C.ROW; cont.BackgroundTransparency = 0.0; cont.BorderSizePixel = 0
+    cont.BackgroundColor3 = C.SURFACE; cont.BackgroundTransparency = 0.03; cont.BorderSizePixel = 0
     cont.ClipsDescendants = true
-    corner(cont, 12); local st = glassStroke(cont, 0.6, 1.1); specular(cont, 1, 1, 0.65)
+    corner(cont, 12); local st = glassStroke(cont, 0.45, 1)
 
     -- cabecera (toda clickeable → despliega)
     local hd = Instance.new("TextButton", cont)
@@ -1412,28 +1519,29 @@ for i, atype in ipairs(ANIM_TYPES) do
     local slotName = Instance.new("TextLabel", hd)
     slotName.BackgroundTransparency = 1; slotName.Position = UDim2.new(0, 14, 0, 0); slotName.Size = UDim2.new(0, 92, 1, 0)
     slotName.FontFace = FONT_SEMI
-    slotName.Text = (ANIM_ICON[atype] or "") .. " " .. ANIM_SHORT[atype]
-    slotName.TextSize = 14; slotName.TextColor3 = C.TEXT_HI
+    slotName.Text = ANIM_SHORT[atype]
+    slotName.TextSize = 14; slotName.TextColor3 = C.WHITE
     slotName.TextXAlignment = Enum.TextXAlignment.Left
 
     -- "pill" con el valor + flecha (visual · los clics pasan a la cabecera)
     local pill = Instance.new("Frame", hd)
     pill.AnchorPoint = Vector2.new(1, 0.5); pill.Position = UDim2.new(1, -46, 0.5, 0); pill.Size = UDim2.new(0, 178, 0, 32)
-    pill.BackgroundColor3 = C.SURFACE; pill.BackgroundTransparency = 0.1; pill.BorderSizePixel = 0; pill.Active = false
-    corner(pill, 8); glassStroke(pill, 0.65, 1)
+    pill.BackgroundColor3 = C.ELEVATED; pill.BackgroundTransparency = 0; pill.BorderSizePixel = 0; pill.Active = false
+    corner(pill, 8); stroke(pill, C.BORDER, 1, 0.3)
     local ddTxt = Instance.new("TextLabel", pill)
     ddTxt.BackgroundTransparency = 1; ddTxt.Position = UDim2.new(0, 10, 0, 0); ddTxt.Size = UDim2.new(1, -34, 1, 0)
-    ddTxt.FontFace = FONT; ddTxt.Text = "Vacío"; ddTxt.TextSize = 12; ddTxt.TextColor3 = C.TEXT_LO
+    ddTxt.FontFace = FONT; ddTxt.Text = "Vacío"; ddTxt.TextSize = 12; ddTxt.TextColor3 = C.WHITE; ddTxt.TextTransparency = OP.PLACEHOLDER
     ddTxt.TextXAlignment = Enum.TextXAlignment.Left; ddTxt.TextTruncate = Enum.TextTruncate.AtEnd
     local ddArrow = Instance.new("TextLabel", pill)
     ddArrow.BackgroundTransparency = 1; ddArrow.AnchorPoint = Vector2.new(1,0.5); ddArrow.Position = UDim2.new(1, -8, 0.5, 0)
-    ddArrow.Size = UDim2.new(0, 16, 1, 0); ddArrow.FontFace = FONT_BOLD; ddArrow.Text = "↓"; ddArrow.TextSize = 13; ddArrow.TextColor3 = C.TEXT_MID
+    ddArrow.Size = UDim2.new(0, 16, 1, 0); ddArrow.FontFace = FONT_BOLD; ddArrow.Text = "↓"; ddArrow.TextSize = 13; ddArrow.TextColor3 = C.WHITE; ddArrow.TextTransparency = OP.SECONDARY
 
     -- limpiar ranura (por encima de la cabecera → su propio clic)
     local clr = Instance.new("TextButton", hd)
     clr.AnchorPoint = Vector2.new(1, 0.5); clr.Position = UDim2.new(1, -10, 0.5, 0); clr.Size = UDim2.new(0, 28, 0, 28)
-    clr.BackgroundColor3 = C.RED; clr.BackgroundTransparency = 0.75; clr.BorderSizePixel = 0
-    clr.Text = "🗑️"; clr.TextColor3 = C.TEXT_HI; clr.FontFace = FONT_BOLD; clr.TextSize = 14; clr.AutoButtonColor = false
+    clr.BackgroundColor3 = C.RED_BG; clr.BackgroundTransparency = 0; clr.BorderSizePixel = 0
+    clr.Text = utf8.char(215); clr.TextSize = 14; clr.FontFace = FONT_BOLD
+    clr.TextColor3 = C.RED; clr.AutoButtonColor = false
     clr.Visible = false
     corner(clr, 8)
     clr.MouseButton1Click:Connect(function() clearSlot(atype) end)
@@ -1446,12 +1554,12 @@ for i, atype in ipairs(ANIM_TYPES) do
 
     local sBox = Instance.new("Frame", drawer)
     sBox.Position = UDim2.new(0, 10, 0, 6); sBox.Size = UDim2.new(1, -20, 0, 30)
-    sBox.BackgroundColor3 = C.BG; sBox.BackgroundTransparency = 0.1; sBox.BorderSizePixel = 0
-    corner(sBox, 9); local sStroke = glassStroke(sBox, 0.7, 1)
+    sBox.BackgroundColor3 = C.BG; sBox.BackgroundTransparency = 0; sBox.BorderSizePixel = 0
+    corner(sBox, 9); local sStroke = stroke(sBox, C.BORDER, 1, 0.3)
     local sBoxInput = Instance.new("TextBox", sBox)
     sBoxInput.BackgroundTransparency = 1; sBoxInput.Position = UDim2.new(0, 12, 0, 0); sBoxInput.Size = UDim2.new(1, -22, 1, 0)
-    sBoxInput.FontFace = FONT; sBoxInput.PlaceholderText = "Buscar..."; sBoxInput.PlaceholderColor3 = C.TEXT_LO
-    sBoxInput.Text = ""; sBoxInput.TextColor3 = C.TEXT_HI; sBoxInput.TextSize = 13; sBoxInput.TextXAlignment = Enum.TextXAlignment.Left
+    sBoxInput.FontFace = FONT; sBoxInput.PlaceholderText = "Buscar..."; sBoxInput.PlaceholderColor3 = Color3.fromRGB(255,255,255)
+    sBoxInput.Text = ""; sBoxInput.TextColor3 = C.WHITE; sBoxInput.TextSize = 13; sBoxInput.TextXAlignment = Enum.TextXAlignment.Left
     sBoxInput.ClearTextOnFocus = false
 
     local listHolder = Instance.new("Frame", drawer)
@@ -1480,9 +1588,8 @@ for i, atype in ipairs(ANIM_TYPES) do
             end
         end)
     end)
-    sStroke.Color = C.WHITE
-    sBoxInput.Focused:Connect(function() sStroke.Color = C.ACCENT; sStroke.Transparency = 0.25 end)
-    sBoxInput.FocusLost:Connect(function() sStroke.Color = C.WHITE; sStroke.Transparency = 0.7 end)
+    sBoxInput.Focused:Connect(function() sStroke.Color = C.WHITE; sStroke.Transparency = 0.4 end)
+    sBoxInput.FocusLost:Connect(function() sStroke.Color = C.BORDER; sStroke.Transparency = 0.3 end)
 
     local function openSlot()
         if expandedAtype and expandedAtype ~= atype then collapseSlot(expandedAtype) end
@@ -1501,8 +1608,8 @@ for i, atype in ipairs(ANIM_TYPES) do
     hd.MouseButton1Click:Connect(function()
         if slotUI[atype].open then collapseSlot(atype) else openSlot() end
     end)
-    hd.MouseEnter:Connect(function() if not slotUI[atype].open then tween(cont, DUR_FAST, {BackgroundColor3 = C.ROW_HOV}) end end)
-    hd.MouseLeave:Connect(function() if not slotUI[atype].open then tween(cont, DUR_FAST, {BackgroundColor3 = C.ROW}) end end)
+    hd.MouseEnter:Connect(function() if not slotUI[atype].open then tween(cont, DUR_FAST, {BackgroundColor3 = C.ELEVATED}) end end)
+    hd.MouseLeave:Connect(function() if not slotUI[atype].open then tween(cont, DUR_FAST, {BackgroundColor3 = C.SURFACE}) end end)
 end
 
 -- ========================================================================
@@ -1511,13 +1618,13 @@ end
 local function toast(msg, ok)
     local t = Instance.new("Frame", gui)
     t.Size = UDim2.new(0, 250, 0, 42); t.Position = UDim2.new(0.5, -125, 1, 30)
-    t.BackgroundColor3 = C.SURFACE; t.BackgroundTransparency = 0.06; t.BorderSizePixel = 0; t.ZIndex = 80
-    corner(t, 11); stroke(t, ok and C.ON or C.ACCENT, 1.2, 0.45)
+    t.BackgroundColor3 = C.SURFACE; t.BackgroundTransparency = 0; t.BorderSizePixel = 0; t.ZIndex = 80
+    corner(t, 11); stroke(t, C.BORDER, 1, 0.3)
     local bar = Instance.new("Frame", t); bar.Size = UDim2.new(0, 3, 1, -14); bar.Position = UDim2.new(0, 8, 0, 7)
-    bar.BackgroundColor3 = ok and C.ON or C.ACCENT; bar.BorderSizePixel = 0; corner(bar, 2)
+    bar.BackgroundColor3 = ok and C.ON or C.RED; bar.BorderSizePixel = 0; corner(bar, 2)
     local l = Instance.new("TextLabel", t)
     l.Size = UDim2.new(1, -28, 1, 0); l.Position = UDim2.new(0, 20, 0, 0); l.BackgroundTransparency = 1
-    l.Text = msg; l.TextColor3 = C.TEXT_HI; l.FontFace = FONT_SEMI; l.TextSize = 13
+    l.Text = msg; l.TextColor3 = C.WHITE; l.FontFace = FONT_SEMI; l.TextSize = 13
     l.TextXAlignment = Enum.TextXAlignment.Left; l.TextTruncate = Enum.TextTruncate.AtEnd
     tween(t, DUR_MED, {Position = UDim2.new(0.5, -125, 1, -66)}, Enum.EasingStyle.Back)
     task.delay(2.2, function()
@@ -1536,8 +1643,8 @@ function refreshActiveCard()
     btnAuto.Text = "Auto: " .. (autoLoad and "ON" or "OFF")
     if activeMode == "full" and activeFull and DB[activeFull] then
         cardThumb.Visible = true; cardThumbImg.Image = thumbUrl(activeFull)
-        cardName.Text = NAMES[activeFull] or ("Bundle " .. activeFull)
-        cardSub.Text = (isApplied and "aplicado · " or "listo · ") .. coverageText(activeFull)
+        cardName.Text = NAMES[activeFull] or ("Bundle " .. activeFull); cardName.TextColor3 = C.WHITE
+        cardSub.Text = (isApplied and "aplicado · " or "listo · ") .. coverageText(activeFull); cardSub.TextTransparency = OP.SECONDARY
     elseif activeMode == "mix" and next(mixSlots) then
         cardThumb.Visible = false
         cardName.Text = "Mezcla personalizada"
@@ -1560,7 +1667,7 @@ function refreshFav()
     local arr = buildFavArray()
     local n = #arr
     favCount.Text = n .. (n == 1 and " favorita" or " favoritas")
-    favList.setData(arr, false, "Sin favoritas aún — toca ☆ en un pack")
+    favList.setData(arr, false, "Sin favoritas aun - toca la estrella en un pack")
 end
 
 function refreshMix()
@@ -1570,12 +1677,12 @@ function refreshMix()
         if s.bid ~= bid then
             s.bid = bid
             if bid then
-                s.ddTxt.Text = NAMES[bid] or ("Bundle " .. bid); s.ddTxt.TextColor3 = C.TEXT_HI
-                s.st.Color = C.ACCENT; s.st.Transparency = s.open and 0.3 or 0.45
+                s.ddTxt.Text = NAMES[bid] or ("Bundle " .. bid); s.ddTxt.TextColor3 = C.WHITE; s.ddTxt.TextTransparency = OP.PRIMARY
+                s.st.Color = C.WHITE; s.st.Transparency = s.open and 0.4 or 0.6
                 s.clr.Visible = true
             else
-                s.ddTxt.Text = "Vacío"; s.ddTxt.TextColor3 = C.TEXT_LO
-                s.st.Color = C.WHITE; s.st.Transparency = s.open and 0.3 or 0.6
+                s.ddTxt.Text = "Vacío"; s.ddTxt.TextColor3 = C.WHITE; s.ddTxt.TextTransparency = OP.PLACEHOLDER
+                s.st.Color = C.BORDER; s.st.Transparency = s.open and 0.3 or 0.5
                 s.clr.Visible = false
             end
         end
@@ -1593,14 +1700,14 @@ local applyBusy = false
 function applyFull(bid)          -- aplica pack completo. NO toca mixSlots.
     if applyBusy then toast("Espera, aún está cargando...", false) return end
     local first = not DB[bid] or not bundleCached(bid)
-    if first then toast("⏳ Cargando " .. (NAMES[bid] or bid) .. "...", true) end
+    if first then toast("Cargando " .. (NAMES[bid] or bid) .. "...", true) end
     applyBusy = true
     task.spawn(function()
         if not DB[bid] then                       -- ★ no está en cache → bajarlo del catálogo
             local got = fetchBundleLive(bid)
             if not got then
                 applyBusy = false
-                if alive() then toast("✗ No pude bajar ese pack (ID inválido o sin HTTP)", false) end
+                if alive() then toast("No pude bajar ese pack (ID invalido o sin HTTP)", false) end
                 return
             end
         end
@@ -1613,7 +1720,7 @@ function applyFull(bid)          -- aplica pack completo. NO toca mixSlots.
         saveConfig()
         if currentTab == "anims" then refreshAnims(false) elseif currentTab == "fav" then favList.render() end
         refreshActiveCard()
-        toast("✓ " .. (NAMES[bid] or bid), true)
+        toast((NAMES[bid] or bid), true)
     end)
 end
 
@@ -1631,19 +1738,19 @@ function applyMixPreset()        -- aplica el MIX (preset)
         saveConfig()
         refreshActiveCard()
         if currentTab == "anims" then animsList.render() end
-        toast("✓ Mix aplicado", true)
+        toast("Mix aplicado", true)
     end)
 end
 
 function assignSlot(atype, bid)  -- asigna un pack a una ranura del MIX (live)
     if applyBusy then toast("Espera, aún está cargando...", false) return end
     if not DB[bid] then          -- ★ no está en cache → bajarlo y reintentar
-        toast("⏳ Bajando " .. (NAMES[bid] or bid) .. "...", true)
+        toast("Bajando " .. (NAMES[bid] or bid) .. "...", true)
         task.spawn(function()
             local got = fetchBundleLive(bid)
             if not alive() then return end
             if got then assignSlot(atype, bid)
-            else toast("✗ No pude bajar ese pack", false) end
+            else toast("No pude bajar ese pack", false) end
         end)
         return
     end
@@ -1665,13 +1772,14 @@ function assignSlot(atype, bid)  -- asigna un pack a una ranura del MIX (live)
             commitPrepared(prep)                            -- swap instantáneo
             reloadAnimate()
             isApplied = true
+            feForceReload()
         end
         applyBusy = false
         if not alive() then return end
         saveConfig()
         refreshMix()
         refreshActiveCard()
-        toast("✓ " .. ANIM_SHORT[atype] .. " = " .. (NAMES[bid] or bid), true)
+        toast(ANIM_SHORT[atype] .. " = " .. (NAMES[bid] or bid), true)
     end)
 end
 
@@ -1736,8 +1844,8 @@ search:GetPropertyChangedSignal("Text"):Connect(function()
         if my == searchToken and currentTab == "anims" then refreshAnims(true) end
     end)
 end)
-search.Focused:Connect(function() searchStroke.Color = C.ACCENT; searchStroke.Transparency = 0.25 end)
-search.FocusLost:Connect(function() searchStroke.Color = C.WHITE; searchStroke.Transparency = 0.7 end)
+search.Focused:Connect(function() searchStroke.Color = C.WHITE; searchStroke.Transparency = 0.4 end)
+search.FocusLost:Connect(function() searchStroke.Color = C.BORDER; searchStroke.Transparency = 0.3 end)
 
 -- ★ IMPORTAR CATÁLOGO ACTUAL: escribe "!all" y Enter → agrega a la lista todos los packs
 --   de animación que Roblox tenga ahorita (los datos de cada uno se bajan al tocarlo).
@@ -1750,10 +1858,10 @@ local function nxImportCatalog()
             end
             return p
         end)
-        if not okP or not params then toast("✗ Tu executor no soporta CatalogSearchParams", false) return end
+        if not okP or not params then toast("Tu executor no soporta CatalogSearchParams", false) return end
         local AES = game:GetService("AvatarEditorService")
         local ok, pages = pcall(function() return AES:SearchCatalog(params) end)
-        if not ok or not pages then toast("✗ SearchCatalog no disponible en tu executor", false) return end
+        if not ok or not pages then toast("SearchCatalog no disponible en tu executor", false) return end
         local added, safety = 0, 0
         repeat
             safety = safety + 1
@@ -1775,7 +1883,7 @@ local function nxImportCatalog()
         until pages.IsFinished or safety > 400 or not alive()
         if not alive() then return end
         if currentTab == "anims" then refreshAnims(true) end
-        toast("✓ " .. added .. " packs nuevos. Toca cualquiera para bajarlo.", true)
+        toast(added .. " packs nuevos. Toca cualquiera para bajarlo.", true)
     end)
 end
 
@@ -1785,7 +1893,7 @@ search.FocusLost:Connect(function(enterPressed)
     local t = tostring(search.Text)
     if t:lower():gsub("%s", "") == "!all" then
         search.Text = ""
-        toast("⏳ Buscando TODAS las animaciones de Roblox...", true)
+        toast("Buscando todas las animaciones...", true)
         nxImportCatalog()
         return
     end
@@ -1801,7 +1909,7 @@ search.FocusLost:Connect(function(enterPressed)
         end
         search.Text = ""
         refreshAnims(true)
-        toast("⏳ Importando pack " .. id .. "...", true)
+        toast("Importando pack " .. id .. "...", true)
         applyFull(id)
     else
         toast("Link/ID no reconocido", false)
@@ -1813,7 +1921,8 @@ function switchTab(id)
     currentTab = id
     if id ~= "mix" then collapseAll() end   -- cierra acordeones al salir del Mix
     for tid, tb in pairs(tabButtons) do
-        tb.btn.TextColor3 = (tid == id) and C.TEXT_HI or C.TEXT_LO
+        tb.btn.TextColor3 = C.WHITE
+        tb.btn.TextTransparency = (tid == id) and OP.PRIMARY or OP.PLACEHOLDER
     end
     local idx = tabButtons[id] and tabButtons[id].index or 1
     tween(tabInd, DUR_MED, {Position = UDim2.new((idx-1)/3, 4, 0, 4)}, Enum.EasingStyle.Quart)
@@ -1859,14 +1968,14 @@ end
 -- ================= RESIZE (grip esquina inferior derecha) =================
 local grip = Instance.new("TextButton", main)
 grip.AnchorPoint = Vector2.new(1, 1); grip.Position = UDim2.new(1, -3, 1, -3); grip.Size = UDim2.new(0, 18, 0, 18)
-grip.BackgroundTransparency = 1; grip.Text = "◢"; grip.TextColor3 = C.TEXT_LO; grip.FontFace = FONT_BOLD
+grip.BackgroundTransparency = 1; grip.Text = "◢"; grip.TextColor3 = C.WHITE; grip.TextTransparency = OP.PLACEHOLDER; grip.FontFace = FONT_BOLD
 grip.TextSize = 13; grip.AutoButtonColor = false; grip.ZIndex = 40
 do
     local resizing, rStart, rStartSize
     grip.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             resizing = true; rStart = input.Position; rStartSize = main.Size
-            tween(grip, DUR_FAST, {TextColor3 = C.ACCENT})
+            tween(grip, DUR_FAST, {TextColor3 = C.WHITE})
         end
     end)
     UIS.InputChanged:Connect(function(input)
@@ -1880,7 +1989,7 @@ do
     UIS.InputEnded:Connect(function(input)
         if resizing and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
             resizing = false
-            tween(grip, DUR_FAST, {TextColor3 = C.TEXT_LO})
+            tween(grip, DUR_FAST, {TextColor3 = C.WHITE})
         end
     end)
 end
@@ -1904,7 +2013,7 @@ local minimized = false
 local savedH = DEF_H
 local function playOpen()
     main.Visible = true; main.BackgroundTransparency = 1; mainScale.Scale = 0.94
-    tween(main, DUR_SLOW, {BackgroundTransparency = 0.04})
+    tween(main, DUR_SLOW, {BackgroundTransparency = 0.06})
     TweenService:Create(mainScale, TweenInfo.new(DUR_SLOW, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
 end
 local function playClose()
@@ -1928,10 +2037,14 @@ minBtn.MouseButton1Click:Connect(function()
     end
 end)
 
-closeBtn.MouseEnter:Connect(function() tween(closeBtn, DUR_FAST, {BackgroundTransparency = 0.35, TextColor3 = C.WHITE}) end)
-closeBtn.MouseLeave:Connect(function() tween(closeBtn, DUR_FAST, {BackgroundTransparency = 1, TextColor3 = C.TEXT_MID}) end)
-minBtn.MouseEnter:Connect(function() tween(minBtn, DUR_FAST, {BackgroundTransparency = 0.82, TextColor3 = C.TEXT_HI}) end)
-minBtn.MouseLeave:Connect(function() tween(minBtn, DUR_FAST, {BackgroundTransparency = 1, TextColor3 = C.TEXT_MID}) end)
+closeBtn.MouseEnter:Connect(function()
+    tween(closeBtn, DUR_FAST, {BackgroundTransparency = 0.5, TextTransparency = OP.PRIMARY})
+end)
+closeBtn.MouseLeave:Connect(function()
+    tween(closeBtn, DUR_FAST, {BackgroundTransparency = 1, TextTransparency = OP.SECONDARY})
+end)
+minBtn.MouseEnter:Connect(function() tween(minBtn, DUR_FAST, {BackgroundTransparency = 0.5, TextTransparency = OP.PRIMARY}) end)
+minBtn.MouseLeave:Connect(function() tween(minBtn, DUR_FAST, {BackgroundTransparency = 1, TextTransparency = OP.SECONDARY}) end)
 
 UIS.InputBegan:Connect(function(input, gpe)
     if gpe then return end
