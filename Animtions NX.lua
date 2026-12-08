@@ -102,6 +102,15 @@ local TOKEN = tick()
 _G.__NX_ANIMS_TOKEN = TOKEN
 local function alive() return _G.__NX_ANIMS_TOKEN == TOKEN end
 
+-- ★ conexiones globales (UIS / CharacterAdded): se desconectan solas al re-ejecutar
+local _nxConns = {}
+local function keep(conn) _nxConns[#_nxConns + 1] = conn; return conn end
+task.spawn(function()
+    while alive() do task.wait(1) end
+    for _, c in ipairs(_nxConns) do pcall(function() c:Disconnect() end) end
+    table.clear(_nxConns)
+end)
+
 local Players      = game:GetService("Players")
 local UIS          = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -328,6 +337,11 @@ local function backupOriginals()
     if next(originalAnims) ~= nil then return end
     local animate = getAnimateScript()
     if not animate then return end
+    -- ★ si el Animate ya trae Animations NX (re-ejecución con pack aplicado), NO son originales:
+    -- no respaldar basura · se respalda limpio en el próximo respawn
+    for _, d in ipairs(animate:GetDescendants()) do
+        if d:IsA("Animation") and d:GetAttribute("NX") then return end
+    end
     for _, fname in ipairs(ANIMATE_FOLDERS) do
         local folder = animate:FindFirstChild(fname)
         if folder then
@@ -399,7 +413,8 @@ local function feProtectAnimate()
     _feHooks[#_feHooks + 1] = animate.DescendantAdded:Connect(function(desc)
         if not alive() then return end
         if not isApplied then return end
-        if desc:IsA("Animation") then
+        -- ★ FIX LOOP: ignorar las Animation que crea este script (si no, se recrean en bucle infinito)
+        if desc:IsA("Animation") and not desc:GetAttribute("NX") then
             task.defer(function()
                 if not (alive() and isApplied) then return end
                 local parent = desc.Parent
@@ -426,7 +441,7 @@ local function feProtectAnimate()
                                 resolvedUrl = "rbxassetid://" .. resolveCache[rawId]
                             end
                             local a = Instance.new("Animation")
-                            a.Name = trackName; a.AnimationId = resolvedUrl; a.Parent = parent
+                            a.Name = trackName; a.AnimationId = resolvedUrl; a:SetAttribute("NX", true); a.Parent = parent
                         end
                     end
                 end
@@ -572,26 +587,56 @@ end
 -- Usa la sesión del executor: NO necesita tu cuenta ni login, solo estar dentro del juego.
 
 -- HTTP portátil: prueba las funciones que exponen los executors más comunes
+-- ★ HTTP reforzado: valida StatusCode (antes un 429/500 se tomaba como éxito), reintenta
+-- con backoff en errores transitorios y recuerda qué método funciona (no re-probar 7 cada vez).
+local _reqFn = (syn and syn.request) or (http and http.request) or http_request or request
+    or (fluxus and fluxus.request)
+local HTTP_TIMEOUT, HTTP_RETRIES = 10, 3
+local _httpMethod   -- "req" | "get" una vez que uno funcionó
+
+local function httpOnce(url)
+    -- devuelve body, status (status nil = transporte sin código, p.ej. game:HttpGet)
+    if _httpMethod ~= "get" and _reqFn then
+        local done, ok, res = false, false, nil
+        task.spawn(function()
+            ok, res = pcall(_reqFn, {Url = url, Method = "GET", Headers = {["Accept"] = "application/json"}})
+            done = true
+        end)
+        local t0 = os.clock()
+        while not done and os.clock() - t0 < HTTP_TIMEOUT do task.wait(0.05) end
+        if not done then return nil, "timeout" end
+        if ok and type(res) == "table" then
+            _httpMethod = "req"
+            return res.Body, tonumber(res.StatusCode) or 200
+        end
+        if _httpMethod == "req" then return nil, tostring(res) end
+    end
+    local ok, res = pcall(function() return game:HttpGet(url) end)
+    if ok and type(res) == "string" then _httpMethod = "get"; return res, 200 end
+    return nil, tostring(res)
+end
+
 local function nxHttpGet(url)
-    local tries = {
-        function() return syn and syn.request and syn.request({Url=url, Method="GET"}).Body end,
-        function() return http and http.request and http.request({Url=url, Method="GET"}).Body end,
-        function() return http_request and http_request({Url=url, Method="GET"}).Body end,
-        function() return request and request({Url=url, Method="GET"}).Body end,
-        function() return fluxus and fluxus.request and fluxus.request({Url=url, Method="GET"}).Body end,
-        function() return game.HttpGet and game:HttpGet(url) end,
-        function() return game.HttpGetAsync and game:HttpGetAsync(url) end,
-    }
     local lastErr
-    for _, fn in ipairs(tries) do
-        local ok, res = pcall(fn)
-        if ok and type(res) == "string" and #res > 0 then return res end
-        if not ok then lastErr = res end
+    for attempt = 1, HTTP_RETRIES do
+        if not alive() then return nil end
+        local body, status = httpOnce(url)
+        if type(status) == "number" and status >= 200 and status < 300 and type(body) == "string" and #body > 0 then
+            return body
+        end
+        lastErr = tostring(status)
+        -- 4xx (salvo 429) = definitivo, no reintentar
+        if type(status) == "number" and status >= 400 and status < 500 and status ~= 429 then break end
+        if attempt < HTTP_RETRIES then task.wait(0.5 * 2 ^ (attempt - 1)) end   -- 0.5s, 1s
     end
-    if lastErr then
-        warn("[NX Anims] HTTP falló: " .. tostring(lastErr):sub(1, 200) .. " · url=" .. tostring(url):sub(1, 120))
-    end
+    warn("[NX Anims] HTTP falló (" .. lastErr:sub(1, 120) .. ") · url=" .. tostring(url):sub(1, 120))
     return nil
+end
+
+-- espera a que un contador llegue a 0 (o timeout) · reemplaza los bucles duplicados
+local function waitPending(getter, timeout)
+    local t0 = os.clock()
+    while getter() > 0 and os.clock() - t0 < timeout do task.wait(0.05) end
 end
 
 -- nombre (de carpeta / item / animación) → tipo de animación del DB
@@ -657,9 +702,23 @@ local function nxSaveDB()
 end
 
 -- baja un bundle por ID, arma su entrada en DB y la persiste. Devuelve la entrada o nil.
+local _fetchInflight = {}   -- bid → true mientras se descarga (2 clicks = 1 sola descarga)
+local _fetchImpl
 local function fetchBundleLive(bundleId)
     bundleId = tostring(bundleId)
     if DB[bundleId] then return DB[bundleId] end
+    if not bundleId:match("^%d+$") or #bundleId > 20 then return nil end   -- solo IDs numéricos en la URL
+    if _fetchInflight[bundleId] then
+        waitPending(function() return _fetchInflight[bundleId] and 1 or 0 end, 30)
+        return DB[bundleId]
+    end
+    _fetchInflight[bundleId] = true
+    local ok, res = pcall(_fetchImpl, bundleId)
+    _fetchInflight[bundleId] = nil
+    return ok and res or nil
+end
+
+_fetchImpl = function(bundleId)
     local entry, realName = {}, nil
 
     -- A) detalles del bundle vía web (items = cada animación como asset del catálogo)
@@ -684,10 +743,7 @@ local function fetchBundleLive(bundleId)
                     end)
                 end
             end
-            if pending > 0 then
-                local t0 = os.clock()
-                while pending > 0 and os.clock() - t0 < 15 do task.wait(0.05) end
-            end
+            waitPending(function() return pending end, 15)
             -- collect EN ORDEN (evita choques al numerar IdleAnimation1/2/3)
             for i = 1, #items do
                 local r = results[i]
@@ -718,10 +774,7 @@ local function fetchBundleLive(bundleId)
                             end)
                         end
                     end
-                    if pending > 0 then
-                        local t0 = os.clock()
-                        while pending > 0 and os.clock() - t0 < 15 do task.wait(0.05) end
-                    end
+                    waitPending(function() return pending end, 15)
                     for i = 1, #bi do
                         local r = results[i]
                         if r and r.objs then for _, o in ipairs(r.objs) do nxCollect(entry, o, r.hint) end end
@@ -786,7 +839,7 @@ local function commitPrepared(byFolder)
         end
         for _, t in ipairs(list) do
             local a = Instance.new("Animation")
-            a.Name = t.name; a.AnimationId = t.id; a.Parent = folder
+            a.Name = t.name; a.AnimationId = t.id; a:SetAttribute("NX", true); a.Parent = folder
             created[#created + 1] = a
         end
     end
@@ -923,12 +976,15 @@ local function bundleActive(bid)
     return false
 end
 
+local _lowerName = setmetatable({}, {__mode = "k"})   -- nombre → minúsculas (no recalcular por tecla)
 local function buildAnimsArray(query)
     local q = string.lower(query or "")
     if q ~= "" then
         local arr = {}
         for _, e in ipairs(CATALOG) do
-            if string.find(string.lower(e[2]), q, 1, true) then arr[#arr + 1] = e end
+            local ln = _lowerName[e]
+            if not ln or ln[1] ~= e[2] then ln = { e[2], string.lower(e[2]) }; _lowerName[e] = ln end
+            if string.find(ln[2], q, 1, true) then arr[#arr + 1] = e end
         end
         return arr
     end
@@ -1975,13 +2031,13 @@ do
             end
         end
     end)
-    UIS.InputChanged:Connect(function(input)
+    keep(UIS.InputChanged:Connect(function(input)
         if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
             local d = input.Position - dragStart
             targetPos = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
         end
-    end)
-    UIS.InputEnded:Connect(function(input)
+    end))
+    keep(UIS.InputEnded:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             if dragging then
                 dragging = false
@@ -1989,7 +2045,7 @@ do
                 if targetPos then main.Position = targetPos end
             end
         end
-    end)
+    end))
 end
 
 -- ================= RESIZE (grip esquina inferior derecha) =================
@@ -2005,20 +2061,20 @@ do
             tween(grip, DUR_FAST, {TextColor3 = C.WHITE})
         end
     end)
-    UIS.InputChanged:Connect(function(input)
+    keep(UIS.InputChanged:Connect(function(input)
         if resizing and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
             local d = input.Position - rStart
             local w = math.clamp(rStartSize.X.Offset + d.X, MINW, MAXW)
             local h = math.clamp(rStartSize.Y.Offset + d.Y, MINH, MAXH)
             main.Size = UDim2.new(0, w, 0, h)
         end
-    end)
-    UIS.InputEnded:Connect(function(input)
+    end))
+    keep(UIS.InputEnded:Connect(function(input)
         if resizing and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then
             resizing = false
             tween(grip, DUR_FAST, {TextColor3 = C.WHITE})
         end
-    end)
+    end))
 end
 -- al cambiar el tamaño, re-render de la lista activa (rellena el pool) + reajusta drawer del Mix
 main:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
@@ -2073,20 +2129,23 @@ end)
 minBtn.MouseEnter:Connect(function() tween(minBtn, DUR_FAST, {BackgroundTransparency = 0.5, TextTransparency = OP.PRIMARY}) end)
 minBtn.MouseLeave:Connect(function() tween(minBtn, DUR_FAST, {BackgroundTransparency = 1, TextTransparency = OP.SECONDARY}) end)
 
-UIS.InputBegan:Connect(function(input, gpe)
+keep(UIS.InputBegan:Connect(function(input, gpe)
     if gpe then return end
     if input.KeyCode == TOGGLE_KEY and alive() then
         panelVisible = not panelVisible
         if panelVisible then playOpen() else playClose() end
     end
-end)
+end))
 
 -- ================= AUTO-RESTORE (debounce · una sola aplicación por respawn) =================
 -- Antes: 2 rutas concurrentes (init + CharacterAdded) podían dispararse casi juntas
 -- y reapplyCurrent corría 2 veces (o antes que Animate estuviera listo).
 -- Ahora: un solo scheduler con token — si vuelve a llamarse, la anterior se anula.
 local applyTok = 0
-local function scheduleReapply(delay)
+local REAPPLY_MAX = 20   -- ~7s de reintentos; juegos sin Animate no quedan en bucle eterno
+local function scheduleReapply(delay, tries)
+    tries = tries or 0
+    if tries > REAPPLY_MAX then warn("[NX Anims] Animate/Animator no encontrado · reapply cancelado"); return end
     if not (alive() and autoLoad and activeMode) then return end
     applyTok = applyTok + 1
     local my = applyTok
@@ -2098,7 +2157,7 @@ local function scheduleReapply(delay)
         local animate = char:FindFirstChild("Animate")
         local hum     = char:FindFirstChildOfClass("Humanoid")
         if not (animate and hum and hum:FindFirstChildOfClass("Animator")) then
-            scheduleReapply(0.35)                                 -- aún no listo · reintenta
+            scheduleReapply(0.35, tries + 1)                      -- aún no listo · reintenta
             return
         end
         reapplyCurrent()
@@ -2107,14 +2166,15 @@ local function scheduleReapply(delay)
 end
 
 -- Respawn
-LP.CharacterAdded:Connect(function(char)
-    if not (alive() and autoLoad and activeMode) then return end
+keep(LP.CharacterAdded:Connect(function(char)
+    if not alive() then return end
     task.spawn(function()
         char:WaitForChild("Animate", 10)
         char:WaitForChild("Humanoid", 10)
-        scheduleReapply(0.4)
+        if next(originalAnims) == nil then backupOriginals() end   -- personaje limpio → respaldo real
+        if autoLoad and activeMode then scheduleReapply(0.4) end
     end)
-end)
+end))
 
 -- ================= INIT =================
 refreshMix()
